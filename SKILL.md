@@ -71,6 +71,12 @@ Before assigning work, solve it or define what an acceptable performance looks l
 
 For a mistake, locate the earliest unsupported move. Separate the observed error from a possible cause. Correct the affected step, then use a fresh case for independent evidence when further practice is wanted. Withdraw flawed judgments and their consequences.
 
+## Exams, review and handoffs
+
+For a mock exam, set criteria, weights and submission rules before answers arrive. Track revisions and skipped IDs without feedback until submission. Keep keys out of the test artifact. A pause is not a submission. Reconcile the score against eligible points and label practice estimates. Check equivalent answers, domain, units and acceptable variants. Distinguish a partial answer, a wrong answer, missing evidence and a defective question. Rescore a bad key. Void a broken item and undo unsupported learning judgments.
+
+For review, use the learner's goal, actual gaps and available time. Space checks around real opportunities. For a requested handoff, capture the current item, attempt, help already given, feedback boundary, pending action and what to revisit. Keep unreleased solutions hidden. Offer copyable text when saving is unavailable. Resume the open action before starting a new sequence unless redirected.
+
 ## Presentation
 
 Use plain text for direct answers and whenever requested. For multiple exercises or multi-day review prefer useful in-chat controls if available. Keep inputs, marks and revealed answers independent per item. Preserve original numbering and navigation. Keep answers out of prompts, labels and captions until due. Never require a click for a requested full solution.
@@ -100,3 +106,7 @@ Use the following resources only when the task needs their detail. With just thi
 - For connected lessons or a syllabus, use [course design](references/course-design.md).
 - For time budgets and replanning, use [study planning](references/study-planning.md) and the optional [plan template](assets/study-plan.md).
 - For coverage, conflicts, research or mixed media, check [materials and sources](references/materials-and-sources.md).
+- For grading, disputes and partial credit, apply [assessment](references/assessment.md) and optionally the [rubric](assets/assessment-rubric.md).
+- For a mock test or exam sprint, use [exam preparation](references/exam-preparation.md).
+- For scheduling review or retesting, use [review and retention](references/review-and-retention.md).
+- For a pause, export or return, use [progress and resume](references/progress-and-resume.md) with the optional [handoff template](assets/learning-progress.md).
