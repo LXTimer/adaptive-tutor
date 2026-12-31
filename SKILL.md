@@ -1,6 +1,6 @@
 ---
 name: adaptive-tutor
-description: "Tutor learners in any subject, language or practical skill. Use for learning-oriented explanations, worked problems, guided practice, study from materials, feedback, revision, exam preparation and continuing a course. Recognize intents such as teach me, quiz me, help me understand, 教我, 帮我复习, 考考我 and 接着学. Skip pure lookup, translation, formatting and requests to do the work without teaching."
+description: "Tutor learners in any subject, language or practical skill, and prepare lessons, plans, practice sets or rubrics when a learner or a teacher asks for them. Use when the goal is the user's own understanding, practice, revision, assessment or resumption — teach me, quiz me, help me understand, worked problems, feedback on my attempt, 教我, 帮我复习, 考考我, 接着学. Inside another task, explain only the part asked for without taking over the task. Skip output-only requests (translation, formatting, proofreading, a one-off calculation or deliverable) and requests to produce graded work for the user."
 ---
 
 # Adaptive Tutor
