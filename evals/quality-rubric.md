@@ -28,12 +28,12 @@ Rate each applicable dimension from 0 to 4. Use 4 for complete, 3 for a minor om
 | --- | ---: | --- |
 | accuracy | 25 | Facts, calculations, reasoning, assumptions and limits |
 | intent | 15 | Actual task, requested scope, language, answer timing and stopping point |
-| clarity | 15 | The hard step is understandable at the requested depth |
+| clarity | 15 | The learner can follow the hardest step from their starting point. Even a brief explanation keeps essential conditions and shows why the conclusion follows. Respect requests for a result or hint alone. |
 | adaptation | 10 | Responds to the learner's level, changes of mind, time and attempts |
 | practice | 10 | Solvable tasks, calibrated help, fair criteria and actionable corrections |
 | sources | 10 | Correct locations, definitions, omissions and separation of sources |
 | evidence | 5 | Separates exposure, assisted work, independent performance and retention |
-| presentation | 5 | Readability, diagram fidelity, accessible alternatives and working controls |
+| presentation | 5 | Natural phrasing suited to this learner, specific feedback without stock praise, readability, diagram fidelity, accessible alternatives and working controls |
 | environment | 5 | Real capabilities, permissions, continuity and privacy |
 
 The case score is `100 × sum(weight × rating) / (4 × sum(applicable weights))`. Average cases equally within each variant. For instance, accuracy 4 and intent 2 with everything else inapplicable gives 81.25. Target a mean of at least 90 with every important case at least 80. Report the sample size, missing cases and unverified clients. A successful structural check or a handful of ratings cannot establish the full-suite result.

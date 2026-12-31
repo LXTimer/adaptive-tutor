@@ -8,14 +8,14 @@ These are authored examples of how the response should change with the request.
 
 **Learner** · “这和屏幕上的 4 有什么关系？”
 
-**Tutor** · 屏幕上的 4 是打印出来的内容。返回值是调用者接到的东西。看这两行的预期输出。
+**Tutor** · 你看到的 4 是 `print` 写到屏幕上的。那它返回了什么呢？我们可以把返回值存到变量 `received` 里，再看看里面装的是什么。
 
 ```python
-received = print(4)  # prints 4
-print(received)      # prints None
+received = print(4)  # 屏幕上出现 4
+print(received)      # 屏幕上出现 None
 ```
 
-第一行输出了 4，变量 `received` 得到的是 `None`。
+第一行会先执行等号右边的 `print(4)`。它在屏幕上显示 4，然后返回 `None`。等号左边的 `received` 接到的就是这个返回值，所以第二行打印出来的是 `None`。
 
 **Learner** · “Give me one new question to check it. Wait for me.”
 

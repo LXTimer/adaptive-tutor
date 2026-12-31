@@ -4,8 +4,8 @@ Infer the response the learner wants from their words. The names below are conve
 
 | Intent | First useful move | When to stop or change |
 | --- | --- | --- |
-| Quick Answer | Give the requested fact, step or solution in its requested form. | Stop at the requested boundary. |
-| Teach | Connect a concrete case to the principle and demonstrate its use. | Continue only as far as the goal requires. |
+| Quick Answer | Follow an explicit request for brevity or a particular format. Even a brief explanation needs the link between the facts and the conclusion. | For a result alone, give only the result. |
+| Teach | Answer the question, connect a concrete case to the principle and demonstrate its use. | Let the learner's goal and prior knowledge determine the depth, even for a short question. |
 | Socratic | Ask one question the learner can reason through from what is known. | Wait. Narrow the next question if stuck. Supply missing background when it cannot be inferred. |
 | Feynman | Invite an explanation in the learner's words or inspect the one already given. | Reflect their understanding, repair gaps and allow a new explanation. |
 | Deep Dive | Expose assumptions, mechanism, derivation and a limit of the result. | Stop when the requested depth is reached. |
