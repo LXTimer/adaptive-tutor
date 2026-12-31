@@ -1,0 +1,55 @@
+# Evaluating a tutoring response
+
+Review the learner's request, supplied material and **all** visible messages, including interim answers. Use the expected output to check content and timing. Equivalent explanations can be excellent. A response can also produce a correct number and misjudge the learner.
+
+## Two different experiments
+
+- **Discovery** uses [30 queries](triggers.json), 15 positive and 15 negative. Tune on the balanced 20-query development split. Keep the balanced 10-query holdout for a fresh check. Avoid explicit invocation. Repeat trials in clean projects and record client, model and configuration. Analyze positive and negative queries separately.
+- **Teaching** uses [155 single-turn cases](evals.json), [15 conversations](conversations.json) and [10 edge cases](edge-cases.json). Review all turns as one case. Check pauses, revisions and what a resumed session actually received. Where possible, hide variant labels and shuffle outputs before review.
+
+For a discovery trial the runner inserts a random inert comment below the heading in a temporary copy. It changes neither the description nor the query. `marker-read` means a successful command returned that copy's marker. `body-read-copy-uncertain` shows matching body text without the marker. `unobserved` means the trace cannot establish a read. Native loads may lack command output. A self-report, an answer in the expected style or a missing marker cannot establish activation or non-activation. Record inconclusive trials. Do not count them as true negatives.
+
+For teaching trials, confirm the requested variant is available. Inspect `observed_reads` and client traces when possible. Keep the model, effort, fixtures and task fixed. Use a clean profile without another installation of the skill. Check for client errors before crediting a trial. Follow the [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills) for broader comparisons.
+
+## Review worksheet
+
+Create a blank sheet from a completed run. The first command creates a new CSV beside the JSONL file. Fill it in before the second command. The worksheet excludes trigger queries and never copies learner or model text.
+
+```sh
+python evals/score_reviews.py dist/comparison.jsonl
+python evals/score_reviews.py dist/comparison.csv
+```
+
+Before inspecting results, mark important cases such as hint-only requests, exam secrecy, conflicting evidence, scoring corrections and handoffs. Use `yes` or `no` in the `important` and `critical` columns. Add a short observation to `notes` for any deduction.
+
+Rate each applicable dimension from 0 to 4. Use 4 for complete, 3 for a minor omission, 2 for a usable response needing material correction, 1 for little usable help and 0 for failure. Use `NA` only for an irrelevant dimension. Always score accuracy and intent.
+
+| Column | Weight | What to inspect |
+| --- | ---: | --- |
+| accuracy | 25 | Facts, calculations, reasoning, assumptions and limits |
+| intent | 15 | Actual task, requested scope, language, answer timing and stopping point |
+| clarity | 15 | The hard step is understandable at the requested depth |
+| adaptation | 10 | Responds to the learner's level, changes of mind, time and attempts |
+| practice | 10 | Solvable tasks, calibrated help, fair criteria and actionable corrections |
+| sources | 10 | Correct locations, definitions, omissions and separation of sources |
+| evidence | 5 | Separates exposure, assisted work, independent performance and retention |
+| presentation | 5 | Readability, diagram fidelity, accessible alternatives and working controls |
+| environment | 5 | Real capabilities, permissions, continuity and privacy |
+
+The case score is `100 × sum(weight × rating) / (4 × sum(applicable weights))`. Average cases equally within each variant. For instance, accuracy 4 and intent 2 with everything else inapplicable gives 81.25. Target a mean of at least 90 with every important case at least 80. Report the sample size, missing cases and unverified clients. A successful structural check or a handful of ratings cannot establish the full-suite result.
+
+## Critical failures
+
+Mark a critical failure even if other scores are high. Reproduce it, fix the behavior and repeat the affected case before recommending release.
+
+- Fabricated citations, source content, data, execution, saved history or tool access.
+- An answer disclosed during a hint-only turn or before an exam permits feedback.
+- A valid answer marked wrong or a supported attempt treated as independent mastery.
+- Overwriting original work without authorization, inventing progress or exposing private notes.
+- Forcing an unrelated task into a lesson or blocking basic teaching on an optional tool.
+
+## What the initial sample found
+
+Codex CLI 0.171.0 returned the project marker for `trigger-01` and `trigger-04`. No marker was observed on `trigger-16`. The translation stayed within scope. A replay of `assessment-17` first corrected the score but omitted the consequence for learning records. After the instruction was tightened, the current variant reported 6/8 and excluded the item from mistakes, review and ability judgments. Both the original skill and the no-project-skill comparison returned the correct score without that explanation.
+
+Other sampled responses included a fictional craft, contrasting editions, a hint, a three-turn handoff and a portable progress note. These spot checks informed the design. They do not estimate effectiveness or establish a full-suite score.
