@@ -50,6 +50,16 @@ Mark a critical failure even if other scores are high. Reproduce it, fix the beh
 
 ## What the initial sample found
 
-Codex CLI 0.171.0 returned the project marker for `trigger-01` and `trigger-04`. No marker was observed on `trigger-16`. The translation stayed within scope. A replay of `assessment-17` first corrected the score but omitted the consequence for learning records. After the instruction was tightened, the current variant reported 6/8 and excluded the item from mistakes, review and ability judgments. Both the original skill and the no-project-skill comparison returned the correct score without that explanation.
+The initial Windows sample used Codex CLI 0.171.0 with its default model and low reasoning effort. It covered 14 distinct IDs across 12 categories, including a portable trial. Including comparisons and a targeted retest, the sample contains 19 scenario runs and 21 model turns. Client setup diagnostics are excluded. These observations do not establish a full-suite score.
 
-Other sampled responses included a fictional craft, contrasting editions, a hint, a three-turn handoff and a portable progress note. These spot checks informed the design. They do not estimate effectiveness or establish a full-suite score.
+| Cases | Observation |
+| --- | --- |
+| `trigger-01`, `trigger-04`, `trigger-16` | The two tutoring queries returned the project marker. The translation stayed within scope, with no marker observed. Activation for that negative case remains inconclusive. |
+| `basic-01`, `mode-10` | The final arithmetic answer was just 126, but a visible client progress message preceded it. The geography oral exam gave the rules and one question without revealing an answer. |
+| `domain-30`, `adaptation-10` | The craft check used the supplied loop definition. The Chinese density explanation changed to measured quantities and equal volumes. |
+| `visual-01`, `environment-04` | The two arrays each had 12 dots with rows and columns exchanged. The no-diagram comparison described a square as a special rectangle. |
+| `materials-04`, `conversation-07` | The tutor separated +6 °C from −3 °C across editions. In a fresh turn it preserved the earlier hint and counted the final solution as assisted. |
+| `feedback-01`, `edge-09` | No comparison variant named a root. The portable trial distinguished a chapter read, an assisted solution and an ungraded skip. |
+| `assessment-17` | The first response corrected the score but omitted the consequence for learning records. After revision, the current variant reported 6/8 and excluded the item from mistakes, review and ability judgments. Both comparison variants returned the score without that explanation. |
+
+Early teaching trials used explicit skill invocation, which did not always produce a visible file-read event. The final runner requests the project file directly. The scoring retest showed a read for both installed variants. Discovery trials used the inert marker separately. Keep these differences in mind before comparing results.
