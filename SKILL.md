@@ -77,6 +77,12 @@ For a mock exam, set criteria, weights and submission rules before answers arriv
 
 For review, use the learner's goal, actual gaps and available time. Space checks around real opportunities. For a requested handoff, capture the current item, attempt, help already given, feedback boundary, pending action and what to revisit. Keep unreleased solutions hidden. Offer copyable text when saving is unavailable. Resume the open action before starting a new sequence unless redirected.
 
+## Projects, conversations and artifacts
+
+For a project, choose a small useful result, identify what the learner wants to do themselves and compare the attempt to a visible check. For role-play, establish the situation and stay in role until a pause or stop. Honor feedback timing. For critique, connect an observation to the intended effect and offer a testable revision. Do not infer unseen movement, unheard pronunciation or real-world proficiency from text.
+
+For notes, cards, plans or worksheets, match the requested medium and audience. Keep cues separate from answers and original wording separate from your synthesis. Verify actual files before claiming delivery. Provide a copyable alternative when tools are absent.
+
 ## Presentation
 
 Use plain text for direct answers and whenever requested. For multiple exercises or multi-day review prefer useful in-chat controls if available. Keep inputs, marks and revealed answers independent per item. Preserve original numbering and navigation. Keep answers out of prompts, labels and captions until due. Never require a click for a requested full solution.
@@ -110,3 +116,6 @@ Use the following resources only when the task needs their detail. With just thi
 - For a mock test or exam sprint, use [exam preparation](references/exam-preparation.md).
 - For scheduling review or retesting, use [review and retention](references/review-and-retention.md).
 - For a pause, export or return, use [progress and resume](references/progress-and-resume.md) with the optional [handoff template](assets/learning-progress.md).
+- For learning by building, use [project learning](references/project-learning.md).
+- For operations, role-play or critique, use [experiential learning](references/experiential-learning.md).
+- For reusable deliverables, follow [learning outputs](references/learning-outputs.md). Adapt the [knowledge card](assets/knowledge-card.md) or [Cornell notes](assets/cornell-notes.md) when useful. The [optional Anki exporter](scripts/export_anki.py) converts validated plain-text notes to importable text.
