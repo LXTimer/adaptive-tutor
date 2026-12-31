@@ -25,9 +25,9 @@ When arbitrary input is promised, calculate results from the model. Check minimu
 
 Use the interactive lesson asset only for a requested standalone page or a host that can actually render it. It is a complete example with a fixed-perimeter garden, a slider, step navigation and three open practice tasks. No installation or remote resources are required.
 
-1. Copy the template to the requested output. Replace the language, title, subject, intro, diagrams, `steps`, `draw()`, units, input limits, reset values, accessible descriptions and no-script text as a coherent whole. Keep only controls that teach this topic.
+1. Copy the template to the requested output. Replace the language, title, subject, intro, diagrams, `steps`, `draw()`, units, input limits, reset values, accessible descriptions and no-script text as a coherent whole. Keep the paper exercise aligned with the model. Reveal controls only once they work.
 2. Replace `questions` with original IDs, prompts, hints and solutions. Use at least one item when retaining practice. Preserve learner text as text. Escape embedded data for its destination and never insert unsanitized source markup or run supplied scripts.
-3. Exercise the page on a narrow and a wide viewport. Switch items after entering text, opening one solution and flagging another item. Check keyboard access, focus, legibility, label placement, reset and absence of unintended requests.
+3. Exercise the page on a narrow and a wide viewport. Switch items after entering text, opening one solution and flagging another item. Check that keyboard navigation moves focus to the new prompt and then the answer field. Check legibility, label placement, reset, offline behavior and the paper version with scripts disabled.
 4. State the actual persistence boundary. This example holds responses in the current page only. Revealing a solution and closing it still counts as seeing it. A typed response is ungraded. A self-check page includes the key in its source and is unsuitable for a sealed exam.
 
 When a true exam requires delayed answers, keep the key out of the delivered question artifact entirely. In a single-turn environment, provide a separate key only when requested.

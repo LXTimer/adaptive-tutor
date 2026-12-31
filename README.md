@@ -56,7 +56,7 @@ Ordinary tutoring needs no Python, browser or local server. Access to files, web
 
 ## One fence, many gardens
 
-Can two rectangular gardens use the same 24 metres of fence and cover different areas? Download [the HTML lesson](assets/interactive-lesson.html) and open it locally. Use the arrow keys on the slider or drag it. Predict what happens when the width goes from 5 to 6 metres, then compare the diagram and calculation.
+Can two rectangular gardens use the same 24 metres of fence and cover different areas? Download [the HTML lesson](assets/interactive-lesson.html) and open it locally. Use the arrow keys on the slider or drag it. Predict what happens when the width goes from 5 to 6 metres, then compare the diagram and calculation. With JavaScript disabled, the page opens a paper exercise with a self-check.
 
 [![The garden is five metres wide and seven metres long. The shaded grid covers 35 square metres.](docs/lesson-preview.png)](assets/interactive-lesson.html)
 

@@ -20,6 +20,7 @@ async function check(browser, width) {
 
   await page.goto(pathToFileURL(resolve(__dirname, "../assets/interactive-lesson.html")).href);
   await fits();
+  assert(await find("#paper").isHidden());
   assert(await find("#back").isDisabled());
   await click("#next");
   const slider = find("#width");
@@ -66,14 +67,24 @@ async function check(browser, width) {
   const solution = find(active + "summary").last();
   await solution.press("Enter");
   assert(await find(active + "details p").last().isVisible());
-  await click("#nextItem");
+  await find("#nextItem").press("Enter");
+  assert(await find(active + "h2").evaluate(el => el === document.activeElement));
+  await page.keyboard.press("Tab");
+  assert(await input.evaluate(el => el === document.activeElement));
   assert.equal(await input.inputValue(), "");
   assert(!(await find(active + "input").isChecked()));
   assert.equal(await find(active + "details[open]").count(), 0);
   await input.fill("Another attempt");
   await find(active + "summary").first().click();
-  await click("#items button:last-child");
+  await find("#nextItem").press("Enter");
   assert(await find("#nextItem").isDisabled());
+  await page.keyboard.press("Tab");
+  assert(await input.evaluate(el => el === document.activeElement));
+  await find("#prevItem").press("Enter");
+  assert.equal(await input.inputValue(), "Another attempt");
+  await click("#items button:last-child");
+  assert(await find(active + "h2").evaluate(el => el === document.activeElement));
+  assert.equal(await input.inputValue(), "");
   await fits();
   await click("#exploreTab");
   await click("#practiceTab");
@@ -91,11 +102,30 @@ async function check(browser, width) {
   console.log(`Passed offline at ${width}px`);
 }
 
+async function checkPaperVersion(browser) {
+  const page = await browser.newPage({
+    offline: true, javaScriptEnabled: false, viewport: { width: 320, height: 720 }
+  });
+  await page.goto(pathToFileURL(resolve(__dirname, "../assets/interactive-lesson.html")).href);
+  assert.equal(await page.locator("button:visible, input:visible").count(), 0,
+    "A static lesson should not present dead controls");
+  const paper = page.locator("#paper");
+  assert(await paper.isVisible());
+  assert.match(await paper.innerText(), /24/);
+  assert(await paper.locator("details p").isHidden());
+  await paper.locator("summary").press("Enter");
+  assert.match(await paper.locator("details p").innerText(), /36 m²/);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await page.close();
+  console.log("Passed without JavaScript at 320px");
+}
+
 (async () => {
   // Keep any browser logs outside the repository.
   process.chdir(require("node:os").tmpdir());
   const browser = await chromium.launch({ executablePath: process.env.LESSON_BROWSER });
   try {
+    await checkPaperVersion(browser);
     for (const width of [320, 390, 768, 1280]) await check(browser, width);
   } finally {
     await browser.close();

@@ -56,7 +56,7 @@ python tools/build_release.py
 
 ## 同一圈围栏，能围出多大的花园？
 
-用同样长的 24 米围栏围成长方形，面积会变吗？下载[离线互动课](assets/interactive-lesson.html)，用浏览器在本地打开。先猜一猜，宽度从 5 米变成 6 米时，面积会怎样变化？再拖动滑块或使用方向键，对照方格和算式。
+用同样长的 24 米围栏围成长方形，面积会变吗？下载[离线互动课](assets/interactive-lesson.html)，用浏览器在本地打开。先猜一猜，宽度从 5 米变成 6 米时，面积会怎样变化？再拖动滑块或使用方向键，对照方格和算式。关闭 JavaScript 时，页面会显示纸笔练习，做完后可以展开答案自查。
 
 [![花园宽 5 米、长 7 米，绿色方格共占 35 平方米。](docs/lesson-preview.png)](assets/interactive-lesson.html)
 
