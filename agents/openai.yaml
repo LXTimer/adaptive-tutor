@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adaptive Tutor"
+  short_description: "跨学科学习助手，按课程和材料讲清概念、配合实例，提供互动练习与复习。"
+  default_prompt: "用 $adaptive-tutor 帮我按讲义顺序复习重点，配上简洁的例子和对应练习。"
