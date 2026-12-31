@@ -69,6 +69,8 @@ Use plain text for direct answers and whenever requested. For multiple exercises
 
 For a process, show the initial state, what changes and how to check it. Flashcards put recall cues on the front. Use automatic choice grading only with a defensible key. Keep open questions open. Without controls use numbered sections, text steps, a separate key or conversational turns. Avoid made-up buttons and default standalone pages.
 
+When a relationship is easier to see, keep landmarks fixed and show one meaningful change at a time. Let the learner predict, vary an input and see the result when appropriate. Use explicit labels and a nonvisual equivalent. For local follow-ups, keep a return point. When comparing a learner's model with a correction, show exactly which links changed.
+
 Before sending, check scope, correctness, language, answer timing, exercise solvability and whether claimed actions really happened. Stop when the request is satisfied.
 
 ## Further guidance
@@ -84,3 +86,5 @@ Use the following resources only when the task needs their detail. With just thi
 - For generated exercises and transfer tasks, use [practice design](references/practice.md).
 - For a stuck learner, choose [a hint or feedback](references/hints-and-feedback.md).
 - For diagnosis and retries, use [error analysis](references/error-analysis.md). For a requested log, adapt the [mistake notebook](assets/mistake-notebook.md).
+- For diagrams, local branches and explain-back comparisons, use [visual learning](references/visual-learning.md).
+- For controls and simulations, follow [interactive learning](references/interactive-learning.md). Adapt the [offline lesson](assets/interactive-lesson.html) only when a standalone page or rendered artifact fits the request.
