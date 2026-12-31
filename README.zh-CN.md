@@ -23,6 +23,7 @@
   <a href="https://github.com/LXTimer/adaptive-tutor/actions/workflows/validate.yml"><img src="https://github.com/LXTimer/adaptive-tutor/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI 验证状态"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24634f" alt="MIT 许可证"></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Agent_Skills-specification-123f37" alt="Agent Skills 规范"></a>
+  <a href="https://skills.sh/LXTimer/adaptive-tutor"><img src="https://img.shields.io/badge/skills.sh-adaptive--tutor-123f37" alt="已收录至 skills.sh"></a>
 </p>
 
 ## 项目简介
@@ -41,8 +42,8 @@
 
 | 形式 | 来源或生成文件 | 适用场景 |
 | --- | --- | --- |
-| 完整技能目录 | 仓库运行时文件，或本地构建生成的 `dist/adaptive-tutor.zip` | 安装到 Codex、Claude Code，使用技能发现、按需参考指南和脚本 |
-| 便携提示词（Portable Prompt） | 本地构建生成的 `dist/adaptive-tutor-portable.md` | 无法安装技能包的普通 AI 对话窗口；先粘贴全文，再写学习目标 |
+| 完整技能目录 | [v1.0.1 ZIP 安装包](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor.zip)，由仓库运行时文件构建 | 安装到 Codex、Claude Code，使用技能发现、按需参考指南和脚本 |
+| 便携提示词（Portable Prompt） | [v1.0.1 Markdown 文件](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor-portable.md)，由核心教学规则构建 | 无法安装技能包的普通 AI 对话窗口；先粘贴全文，再写学习目标 |
 | 独立模板与脚本 | `assets/` 和 `scripts/` 中的文件 | 直接使用学习模板、浏览器互动课件或 Anki 文本转换 |
 
 ## 核心功能
@@ -85,20 +86,32 @@
 
 日常教学完全在你的 AI 客户端内进行：对话本身不需要本地服务器、API 密钥、Python 环境或浏览器。只有构建发布包或便携提示词、以及运行可选 Python 脚本时，才需要 Python 3.10 或更高版本。
 
-### 安装到 Codex 或 Claude Code
+### 一行命令安装（skills CLI）
 
-克隆仓库并在本地构建发布文件。构建脚本只使用 Python 标准库，只替换 `dist/` 下属于它的两个输出文件。
+需要 Node.js 22.20 或更高版本。[skills CLI](https://skills.sh/) 会直接读取本仓库的 `SKILL.md`，为支持的客户端安装该技能：
+
+```sh
+npx skills add LXTimer/adaptive-tutor
+```
+
+加上 `-g` 可为当前用户的所有项目安装。[skills.sh 收录页](https://skills.sh/LXTimer/adaptive-tutor)会统计安装量并据此排名。
+
+### 下载 Release 安装包
+
+[v1.0.1 版本](https://github.com/LXTimer/adaptive-tutor/releases/tag/v1.0.1)提供两个可直接使用的文件：
+
+- [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor.zip) —— 共 33 个运行时文件，统一放在顶层 `adaptive-tutor/` 文件夹内，包含 `SKILL.md`、`LICENSE` 和 `agents/openai.yaml`。
+- [adaptive-tutor-portable.md](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor-portable.md) —— 供普通对话直接粘贴的自包含 Markdown 提示词。
+
+### 从源码构建或安装
+
+克隆仓库并在本地构建同样的文件。构建脚本只使用 Python 标准库，只替换 `dist/` 下属于它的两个输出文件。
 
 ```sh
 git clone https://github.com/LXTimer/adaptive-tutor.git
 cd adaptive-tutor
 python tools/build_release.py
 ```
-
-构建会生成两个文件：
-
-- `dist/adaptive-tutor.zip` —— 共 33 个运行时文件，统一放在顶层 `adaptive-tutor/` 文件夹内，包含 `SKILL.md`、`LICENSE` 和 `agents/openai.yaml`。
-- `dist/adaptive-tutor-portable.md` —— 供普通对话直接粘贴的自包含 Markdown 提示词。
 
 把 `adaptive-tutor.zip` 解压到下表对应客户端的**技能父目录**。压缩包内已经带有 `adaptive-tutor/` 这一层目录，不要再多套一层同名文件夹。
 
@@ -142,11 +155,11 @@ $adaptive-tutor 陪我用法语练习在咖啡馆点餐。
 
 - 检查 `<技能父目录>/adaptive-tutor/SKILL.md` 是否存在，确认 `adaptive-tutor` 与 `SKILL.md` 之间没有多套一层目录。
 - 个人笔记与学习记录请保存在已安装技能目录之外。
-- 更新时先删除旧的 `adaptive-tutor` 文件夹，再把新构建的压缩包解压到同一个技能父目录。卸载时删除该文件夹即可。若客户端未自动刷新技能列表，请新建会话。
+- 更新时先删除旧的 `adaptive-tutor` 文件夹，再把新下载或新构建的压缩包解压到同一个技能父目录。卸载时删除该文件夹即可。若客户端未自动刷新技能列表，请新建会话。
 
 ### 在普通对话中使用（便携提示词）
 
-打开 `dist/adaptive-tutor-portable.md`，把全文粘贴到一个新对话中，然后写下你的学习目标。该文件由 `tools/build_release.py` 生成，包含：
+打开[下载的便携提示词](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor-portable.md)或 `dist/adaptive-tutor-portable.md`，把全文粘贴到一个新对话中，然后写下你的学习目标。该文件由 `tools/build_release.py` 生成，包含：
 
 - `SKILL.md` 的核心教学规则（不含 YAML 前置元数据和本地资源索引）；
 - 完整的 18 种教学模式指南（[teaching-modes.md](references/teaching-modes.md)）；

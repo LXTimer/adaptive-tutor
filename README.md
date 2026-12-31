@@ -23,6 +23,7 @@
   <a href="https://github.com/LXTimer/adaptive-tutor/actions/workflows/validate.yml"><img src="https://github.com/LXTimer/adaptive-tutor/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI validation status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24634f" alt="MIT license"></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Agent_Skills-specification-123f37" alt="Agent Skills specification"></a>
+  <a href="https://skills.sh/LXTimer/adaptive-tutor"><img src="https://img.shields.io/badge/skills.sh-adaptive--tutor-123f37" alt="Listed on skills.sh"></a>
 </p>
 
 ## Overview
@@ -41,8 +42,8 @@ The project offers three ways to use the same teaching design:
 
 | Format | Source or generated file | Best for |
 | --- | --- | --- |
-| Full skill folder | Repository runtime files, or `dist/adaptive-tutor.zip` built locally | Codex and Claude Code installations that use skill discovery, bundled references and scripts |
-| Portable prompt | `dist/adaptive-tutor-portable.md` built locally | Any plain AI chat where skills cannot be installed; paste the prompt before your learning request |
+| Full skill folder | [v1.0.1 ZIP](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor.zip), built from repository runtime files | Codex and Claude Code installations that use skill discovery, bundled references and scripts |
+| Portable prompt | [v1.0.1 Markdown](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor-portable.md), built from the core teaching rules | Any plain AI chat where skills cannot be installed; paste the prompt before your learning request |
 | Standalone assets | Files in `assets/` and `scripts/` | Direct use of study templates, the browser lesson or Anki text conversion |
 
 ## Core features
@@ -85,20 +86,32 @@ Twelve authored dialogues in `examples/` illustrate how this works across fields
 
 Ordinary tutoring runs entirely inside your AI client: no local server, API key, Python runtime or browser is needed for conversation. Python 3.10+ is only required to build the release archive or portable prompt and to run the optional Python scripts.
 
-### Install for Codex or Claude Code
+### One-command install (skills CLI)
 
-Clone this repository and build the local distribution files. The builder uses only the Python standard library and replaces only its two named outputs in `dist/`.
+Requires Node.js 22.20 or newer. The [skills CLI](https://skills.sh/) reads `SKILL.md` from this repository and installs the skill for supported clients:
+
+```sh
+npx skills add LXTimer/adaptive-tutor
+```
+
+Add `-g` to install for all projects of your user account. The [skills.sh listing](https://skills.sh/LXTimer/adaptive-tutor) tracks installs and ranks skills by install count.
+
+### Download release assets
+
+The [v1.0.1 release](https://github.com/LXTimer/adaptive-tutor/releases/tag/v1.0.1) provides two ready-to-use files:
+
+- [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor.zip) — 33 runtime files inside a single top-level `adaptive-tutor/` folder, including `SKILL.md`, `LICENSE` and `agents/openai.yaml`.
+- [adaptive-tutor-portable.md](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor-portable.md) — a self-contained Markdown prompt for plain chat.
+
+### Build or install from source
+
+Clone this repository and build the same files locally. The builder uses only the Python standard library and replaces only its two named outputs in `dist/`.
 
 ```sh
 git clone https://github.com/LXTimer/adaptive-tutor.git
 cd adaptive-tutor
 python tools/build_release.py
 ```
-
-This produces:
-
-- `dist/adaptive-tutor.zip` — 33 runtime files inside a single top-level `adaptive-tutor/` folder, including `SKILL.md`, `LICENSE` and `agents/openai.yaml`.
-- `dist/adaptive-tutor-portable.md` — a self-contained Markdown prompt for plain chat.
 
 Extract `adaptive-tutor.zip` into the skills parent directory for your client and scope. The archive already creates the `adaptive-tutor/` folder, so do not extract it into another folder named `adaptive-tutor`.
 
@@ -142,11 +155,11 @@ $adaptive-tutor 陪我用法语练习在咖啡馆点餐。
 
 - Verify that `<skills-parent>/adaptive-tutor/SKILL.md` exists and that no extra directory is nested between `adaptive-tutor` and `SKILL.md`.
 - Keep personal notes and learning records outside the installed skill folder.
-- To update, remove the old `adaptive-tutor` folder and extract a freshly built archive to the same parent directory. To uninstall, remove that folder. Start a new session if the client does not refresh its skill list automatically.
+- To update, remove the old `adaptive-tutor` folder and extract a freshly downloaded or built archive to the same parent directory. To uninstall, remove that folder. Start a new session if the client does not refresh its skill list automatically.
 
 ### Use in plain chat (portable prompt)
 
-Open `dist/adaptive-tutor-portable.md`, paste its full contents into a new chat, then add your learning goal. Built by `tools/build_release.py`, it combines:
+Open the [downloaded portable prompt](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.1/adaptive-tutor-portable.md) or `dist/adaptive-tutor-portable.md`, paste its full contents into a new chat, then add your learning goal. Built by `tools/build_release.py`, it combines:
 
 - the core tutoring rules from `SKILL.md` (excluding YAML front matter and the local resource index);
 - the complete 18-mode guide from [teaching-modes.md](references/teaching-modes.md);
