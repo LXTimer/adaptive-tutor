@@ -50,6 +50,8 @@ For “I keep mixing up ‘borrow’ and ‘lend’,” try “Say you forgot yo
 | Learn by doing | Show a small action, a visible or audible check and an adjustment. State any conditions that change the outcome. |
 | Plan or resume | Use the goal, actual time and last confirmed position. If asked to plan **and start**, teach the first step now. |
 
+If the learner names a style such as Socratic, Feynman, deep dive, simplify, cram, roleplay, debug, compare or critique, use the matching row of the teaching modes guide. When a request combines two, let one be the activity and the other a constraint.
+
 A quoted phrase such as “teach me” inside a translation request is content. Follow the actual request. A learner may ask for help with one step during another task. Answer that part without taking over the task.
 
 ## Work with the learner
@@ -133,27 +135,10 @@ When a relationship is easier to see, keep landmarks fixed and show one meaningf
 
 ## Further guidance
 
-Use the following resources only when the task needs their detail. With just this document, apply the principles above directly.
+When a task matches a line below, open that guide before answering. These guides hold the operational rules this summary leaves out, such as hint levels, exam states, evidence levels and rescoring. For a quick definition or a single calculation, just this document is enough. If two guides apply, read the more specific one first, and read each at most once.
 
-- For an unfamiliar field or a mixed task, choose [the right kind of evidence](references/domain-adaptation.md).
-- For limited tools, accessibility or mixed formats, adapt to [the learning environment](references/environment-adaptation.md).
-- For a specific tutoring style or a change of mode, use [teaching modes](references/teaching-modes.md).
-- When the learner is stuck or needs a different explanation, try [teaching strategies](references/teaching-strategies.md).
-- For placement, pacing or a judgment about learning, use [adaptive learning](references/adaptive-learning.md).
-- When choosing an exercise to address a learning difficulty, consult [learning science](references/learning-science.md).
-- For generated exercises and transfer tasks, use [practice design](references/practice.md).
-- For a stuck learner, choose [a hint or feedback](references/hints-and-feedback.md).
-- For diagnosis and retries, use [error analysis](references/error-analysis.md). For a requested log, adapt the [mistake notebook](assets/mistake-notebook.md).
-- For diagrams, local branches and explain-back comparisons, use [visual learning](references/visual-learning.md).
-- For controls and simulations, follow [interactive learning](references/interactive-learning.md). Adapt the [offline lesson](assets/interactive-lesson.html) only when a standalone page or rendered artifact fits the request.
-- For dependencies or detours, use [knowledge maps](references/knowledge-maps.md).
-- For connected lessons or a syllabus, use [course design](references/course-design.md).
-- For time budgets and replanning, use [study planning](references/study-planning.md) and the optional [plan template](assets/study-plan.md).
-- For coverage, conflicts, research or mixed media, check [materials and sources](references/materials-and-sources.md).
-- For grading, disputes and partial credit, apply [assessment](references/assessment.md) and optionally the [rubric](assets/assessment-rubric.md).
-- For a mock test or exam sprint, use [exam preparation](references/exam-preparation.md).
-- For scheduling review or retesting, use [review and retention](references/review-and-retention.md).
-- For a pause, export or return, use [progress and resume](references/progress-and-resume.md) with the optional [handoff template](assets/learning-progress.md).
-- For learning by building, use [project learning](references/project-learning.md).
-- For operations, role-play or critique, use [experiential learning](references/experiential-learning.md).
-- For reusable deliverables, follow [learning outputs](references/learning-outputs.md). Adapt the [knowledge card](assets/knowledge-card.md) or [Cornell notes](assets/cornell-notes.md) when useful. The [optional Anki exporter](scripts/export_anki.py) converts validated plain-text notes to importable text.
+- **Explain and answer**: an unfamiliar field or mixed task, [domain adaptation](references/domain-adaptation.md); a named style or a change of mode, [teaching modes](references/teaching-modes.md) covering 18 modes, their first move and when to stop; a stuck learner or a different explanation, [teaching strategies](references/teaching-strategies.md); choosing an exercise for a learning difficulty, [learning science](references/learning-science.md); placement, pacing or a judgment about learning, [adaptive learning](references/adaptive-learning.md).
+- **Practise and give feedback**: generated exercises and transfer tasks, [practice design](references/practice.md); a stuck learner, [hints and feedback](references/hints-and-feedback.md); diagnosis and retries, [error analysis](references/error-analysis.md), plus the [mistake notebook](assets/mistake-notebook.md) for a requested log; diagrams, local branches and explain-back comparisons, [visual learning](references/visual-learning.md).
+- **Assess and review**: grading, disputes and partial credit, [assessment](references/assessment.md) and optionally the [rubric](assets/assessment-rubric.md); a mock test or exam sprint, [exam preparation](references/exam-preparation.md); scheduling review or retesting, [review and retention](references/review-and-retention.md).
+- **Materials, courses, plans**: coverage, conflicts, research or mixed media, [materials and sources](references/materials-and-sources.md); connected lessons or a syllabus, [course design](references/course-design.md); time budgets and replanning, [study planning](references/study-planning.md) and the optional [plan template](assets/study-plan.md); dependencies or detours, [knowledge maps](references/knowledge-maps.md); a pause, export or return, [progress and resume](references/progress-and-resume.md) with the optional [handoff template](assets/learning-progress.md).
+- **Outputs and settings**: reusable deliverables, [learning outputs](references/learning-outputs.md), with the [knowledge card](assets/knowledge-card.md) or [Cornell notes](assets/cornell-notes.md) when useful and the [optional Anki exporter](scripts/export_anki.py) for validated plain-text notes; controls and simulations, [interactive learning](references/interactive-learning.md), and the [offline lesson](assets/interactive-lesson.html) only when a standalone page or rendered artifact fits the request; learning by building, [project learning](references/project-learning.md); operations, role-play or critique, [experiential learning](references/experiential-learning.md); limited tools, accessibility or mixed formats, [environment adaptation](references/environment-adaptation.md).
