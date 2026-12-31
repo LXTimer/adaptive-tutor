@@ -1,25 +1,43 @@
-# Adaptive Tutor
+# ![Adaptive Tutor](docs/banner.svg)
 
-[English](README.md) · 简体中文
+<p align="center">
+  <strong>用你熟悉的语言学任何学科。从一个问题、一件作品或一次练习开始。</strong>
+</p>
 
-一个面向各学科和实践技能的 AI 学习助手。你可以问证明里卡住的一步，也可以用手机做一个摄影项目。告诉它你想学会什么、手边有什么、希望得到多少帮助。它会跟随你指定的语言，结合你的材料教学，也能根据你带来的进度记录继续上次的练习。
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#互动课程">互动课</a> ·
+  <a href="#示例对话">示例</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/LXTimer/adaptive-tutor/actions/workflows/validate.yml"><img src="https://github.com/LXTimer/adaptive-tutor/actions/workflows/validate.yml/badge.svg?branch=main" alt="main 分支验证状态"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24634f" alt="MIT 许可证"></a>
+</p>
 
 > **你**　我把 x² = x 两边同时除以 x，得到 1。只给一个提示。
 >
 > **助手**　这一步除法成立，x 得满足什么条件？
 
-想看完整解法时再问。[后续对话](examples/mathematics.md)展示了怎样补全推理，再换一道题检验能否独立运用。
+等你想看完整解法时，可以接着问，再换一道题试试能否独立解决。[看看后续对话 →](examples/mathematics.md)
 
-## 从一句话开始
+## 快速开始
 
-安装后直接说出需求，学到一半也可以改变方式。
+**使用 Codex 或 Claude Code？** [下载仓库源码 ZIP](https://github.com/LXTimer/adaptive-tutor/archive/refs/heads/main.zip) 并解压。找到直接包含 `SKILL.md` 的文件夹，将它改名为 `adaptive-tutor`，再整个移到项目内对应的目录。无需构建。
 
-- “用法语陪我练习在咖啡馆点餐。你当服务员，等我说停，再用中文纠正。”
-- “只用这一章的材料，分三步画出原理。等我复述后，帮我对照原文检查。”
-- “我有 20 分钟。给我一份满分 5 分的模拟卷，交卷前允许改答案，先别批改。”
-- “我读完了第二章，第四题看提示后做对，第五题跳过了。给我一段能贴进新对话的续学记录。”
+- [Codex](https://learn.chatgpt.com/docs/build-skills) 用 `.agents/skills/`，输入 `$adaptive-tutor` 调用。
+- [Claude Code](https://code.claude.com/docs/en/skills) 用 `.claude/skills/`，输入 `/adaptive-tutor` 调用。
 
-如果你只有普通文字对话，可以复制下面这段简短提示词，把最后一句换成自己的目标。
+在项目里打开新会话。在 Codex 中可以直接试试下面这段，使用 Claude Code 时把开头的 `$` 换成 `/`。
+
+```text
+$adaptive-tutor 陪我用法语练习在咖啡馆点餐。
+你当服务员，等我说停，再用中文纠正。
+```
+
+<details>
+<summary><strong>只有普通 AI 对话？</strong> 复制这段提示词，换掉最后一句即可</summary>
 
 ```text
 请用我的语言教学，从我问的问题开始。需要时举一个具体例子。
@@ -29,42 +47,39 @@
 我想学会判断，为什么对同一件事的两种不同描述可能都成立。
 ```
 
-## 安装与构建
+如果需要更完整的独立提示词，可以[从源码构建便携版](#从源码构建)。
 
-在项目中使用时，把**完整 Skill 发布包**解压到下表的父目录。安装后的路径应以 `adaptive-tutor/SKILL.md` 结尾。如果下载的是仓库源码，在父目录中创建 `adaptive-tutor` 文件夹，把 `SKILL.md`、`LICENSE` 以及 `agents`、`references`、`assets`、`scripts` 五个目录一起复制进去。
+</details>
 
-| 客户端 | 项目内父目录 | 显式调用 | 本次实测范围 |
-| --- | --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | `$adaptive-tutor` | CLI 0.171.0 项目识别与代表性对话抽测 |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `/adaptive-tutor` | 2.1.179 的技能列表和斜杠命令均可识别。客户端未登录，未测试模型对话 |
-| 其他 [Agent Skills](https://agentskills.io/specification) 客户端 | 按客户端说明安装 | 由客户端决定 | 尚未实测 |
+<details>
+<summary>检查安装路径、更新和卸载</summary>
 
-在项目里打开新会话，输入调用名称并附上问题即可试用。更新时用新版本替换已安装的文件夹。卸载时移除这个文件夹。个人笔记请另存到其他位置。
+Codex 的入口是 `.agents/skills/adaptive-tutor/SKILL.md`，Claude Code 的入口是 `.claude/skills/adaptive-tutor/SKILL.md`。确认技能名称与 `SKILL.md` 之间没有多套一层目录。
 
-如需从源码构建，用 Python 3.10 或更高版本运行以下命令。构建只使用标准库。
+私人笔记请另存到其他位置。更新时用新版本替换已安装的文件夹。卸载时移除这个文件夹，再打开新会话。
 
-```sh
-git clone https://github.com/LXTimer/adaptive-tutor.git
-cd adaptive-tutor
-python tools/build_release.py
-```
+</details>
 
-- `dist/adaptive-tutor.zip` 是完整安装包，包含运行所需文件与许可证。
-- `dist/adaptive-tutor-portable.md` 是便携版。把全文粘贴到普通 AI 对话中，再写下学习请求。它包含核心教学规则、教学模式和学习表现判断方法。模板、脚本及其他详细指南保留在完整版中。
+## 互动课程
 
-日常文字教学无需 Python、浏览器或本地服务器。能否读文件、联网、执行代码、听音频或提供交互控件，取决于客户端。工具不可用时，可以粘贴文字或改用分步讲解。
+**同样长的围栏，能围出更大的花园吗？** 图中用 24 米围栏围出了一个宽 5 米、长 7 米的花园。把宽度改为 6 米，面积会怎样变化？先猜一猜，再拖动滑块或用方向键验证。
 
-## 同一圈围栏，能围出多大的花园？
+[![宽 5 米、长 7 米的花园占 35 个方格。移动滑块时，宽度变化，周长保持不变。](docs/lesson-preview.png)](assets/interactive-lesson.html)
 
-用同样长的 24 米围栏围成长方形，面积会变吗？下载[离线互动课](assets/interactive-lesson.html)，用浏览器在本地打开。先猜一猜，宽度从 5 米变成 6 米时，面积会怎样变化？再拖动滑块或使用方向键，对照方格和算式。关闭 JavaScript 时，页面会显示纸笔练习，做完后可以展开答案自查。
+在 GitHub 上打开[课程文件](assets/interactive-lesson.html)，点击 **Download raw file**，用浏览器打开保存的 HTML 文件。关闭 JavaScript 时，页面会显示纸笔练习，做完后可以展开答案自查。
 
-[![花园宽 5 米、长 7 米，绿色方格共占 35 平方米。](docs/lesson-preview.png)](assets/interactive-lesson.html)
+<details>
+<summary><strong>看看练习界面</strong> · 逐题作答、展开提示、标记复习</summary>
 
-切换到 **Practice** 可以逐题作答、标记复习、展开提示。页面打开期间，每道题的状态独立保留。答案写在 HTML 源码中，适合自测。正式模拟考试可以要求单独生成一份只含题目的试卷。
+![第三题已标记复习，答题框中有解题过程，提示已展开，答案仍然收起。](docs/practice-preview.png)
 
-## 它会怎样调整教法
+每道题的答案和复习标记独立保留，直到刷新或关闭页面。HTML 源码中包含答案，适合自测。模拟考试时，可以要求单独生成一份只含题目的试卷。
 
-助手根据你的目标选择 [18 种教学模式](references/teaching-modes.md)，需要时再查阅 [22 份专题指南](SKILL.md#further-guidance)。可以直接要结果，也可以要求逐步引导、点评作品或设计一门完整课程。
+</details>
+
+## 示例对话
+
+助手会根据[你想完成的任务](references/domain-adaptation.md)选择合适的教法，支持 [18 种教学模式](references/teaching-modes.md)。你可以随时改变节奏。下面 12 段对话是为展示用法编写的示例。
 
 | 你想做什么 | 示例对话 |
 | --- | --- |
@@ -75,18 +90,39 @@ python tools/build_release.py
 | 动手创作与修改 | [摄影构图点评](examples/creative-skills.md) · [用三张照片讲故事](examples/project-learning.md) |
 | 测验和续学 | [交卷前修改答案](examples/exam-preparation.md) · [换个对话继续第八题](examples/continuous-learning.md) |
 
-以上是为说明用法编写的示例。遇到陌生领域，助手会先看[你需要完成什么任务](references/domain-adaptation.md)。能解释原理、看提示后做对、独立应用，分别代表不同的学习表现。助手据此调整[下一次练习](references/adaptive-learning.md)和[后续复习](references/review-and-retention.md)。
+## 接着上次学
 
-## 带走学习成果
+> 我读完了第二章，第四题看提示后做对，第五题跳过了。帮我写一份续学记录。
 
-可以要求生成[学习计划](assets/study-plan.md)、[康奈尔笔记](assets/cornell-notes.md)、[知识卡](assets/knowledge-card.md)、[错题本](assets/mistake-notebook.md)或[评分表](assets/assessment-rubric.md)。可选的 [Anki 导出工具](references/learning-outputs.md#optional-anki-export)能把纯文本 JSON 笔记转成 UTF-8 导入文件，支持普通、双向和填空卡。
+| 上次进度 | 下次怎么练 |
+| --- | --- |
+| 读完第二章 | 试着用自己的话讲出核心观点。 |
+| 第四题在提示下做对 | 换一道类似的题，不看提示再试一次。 |
+| 第五题还没做 | 从第五题继续，做完再判断哪些地方需要复习。 |
 
-换会话时，复制一份[续学记录](assets/learning-progress.md)，写清未完成的题目、已经得到的帮助和下一步。默认把进度留在对话里。对话平台有自己的历史记录策略，请把私人笔记保存在安装目录之外，分享材料前检查敏感信息。只凭文字转录无法判断发音和实际动作。
+把[续学记录](assets/learning-progress.md)复制到下次对话里，助手就能根据[已经展示的能力](references/adaptive-learning.md)安排[后续复习](references/review-and-retention.md)。默认把进度留在对话里。对话平台有自己的历史记录策略，分享笔记前请检查敏感信息。
 
-## 评测与贡献
+**可复用模板** · [学习计划](assets/study-plan.md) · [康奈尔笔记](assets/cornell-notes.md) · [知识卡](assets/knowledge-card.md) · [错题本](assets/mistake-notebook.md) · [评分表](assets/assessment-rubric.md)
 
-[评测标准](evals/quality-rubric.md)把 30 条触发测试与 180 个教学场景分开。自动化检查覆盖文件结构、对话重放、实际导入和浏览器交互。只对代表性用例进行了真实模型抽测，表现会受模型、客户端和任务影响。
+可选的 [Anki 导出工具](references/learning-outputs.md#optional-anki-export)能把 JSON 笔记转成 UTF-8 导入文件，支持普通、双向和填空卡。
 
-[贡献指南](CONTRIBUTING.md)包含检查命令、对照方法，以及包含两个 Vibe Learning 项目的[设计参考](CONTRIBUTING.md#design-references)。[学习策略指南](references/learning-science.md)列出了相关教学研究来源。
+## 从源码构建
 
-[MIT 许可证](LICENSE) · © 2026 LXTimer
+使用 Python 3.10 或更高版本，通过标准库一次生成两种格式。日常文字教学无需 Python、浏览器或本地服务器。
+
+```sh
+git clone https://github.com/LXTimer/adaptive-tutor.git
+cd adaptive-tutor
+python tools/build_release.py
+```
+
+- `dist/adaptive-tutor.zip` 是完整安装包，包含运行所需文件与许可证。
+- `dist/adaptive-tutor-portable.md` 是便携版。把全文粘贴到普通 AI 对话中，再写下学习请求。它包含核心教学规则、教学模式和学习表现判断方法。模板、脚本及其他详细指南保留在完整版中。
+
+## 兼容性与测试
+
+- **Codex CLI 0.171.0** 已验证技能识别，并完成代表性对话抽测。**Claude Code 2.1.179** 已验证技能列表和斜杠命令，未测试登录后的模型对话。其他 [Agent Skills](https://agentskills.io/specification) 客户端尚未实测。
+- 读取文件、联网搜索、执行代码、听取音频和显示交互控件的能力取决于客户端。工具不可用时，可以粘贴原文或要求分步文字讲解。只凭文字转录无法判断发音或实际动作。
+- [评测集](evals/quality-rubric.md)包含 30 条触发测试和 180 个教学场景。真实模型抽测覆盖 12 类中的 14 个用例。CI 检查发布包、对话重放工具、Anki 导入和浏览器交互。
+
+[22 份教学指南](SKILL.md#further-guidance) · [学习科学依据](references/learning-science.md) · [设计参考](CONTRIBUTING.md#design-references) · [贡献指南](CONTRIBUTING.md) · [MIT © LXTimer](LICENSE)
