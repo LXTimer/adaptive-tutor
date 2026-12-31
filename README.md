@@ -16,6 +16,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24634f" alt="MIT license"></a>
 </p>
 
+**[v1.0.0 release notes](https://github.com/LXTimer/adaptive-tutor/releases/tag/v1.0.0)** · [Download skill ZIP](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.0/adaptive-tutor.zip) · [Download portable prompt](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.0/adaptive-tutor-portable.md)
+
 > **You** · I divided both sides of x² = x by x and got 1. One hint only.
 >
 > **Tutor** · What condition must hold for that division to be valid?
@@ -24,7 +26,7 @@ Ask for the full solution when you're ready, then try a fresh problem. [Follow t
 
 ## Quick start
 
-**Using Codex or Claude Code?** [Download the source ZIP](https://github.com/LXTimer/adaptive-tutor/archive/refs/heads/main.zip), extract it and rename the folder containing `SKILL.md` to `adaptive-tutor`. Move that folder into your project's skills directory. No build is required.
+**Using Codex or Claude Code?** Extract the [skill ZIP](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.0/adaptive-tutor.zip) into the directory below for your client. It already contains the `adaptive-tutor` folder. No build or renaming is required.
 
 - [Codex](https://learn.chatgpt.com/docs/build-skills) uses `.agents/skills/`. Invoke with `$adaptive-tutor`.
 - [Claude Code](https://code.claude.com/docs/en/skills) uses `.claude/skills/`. Invoke with `/adaptive-tutor`.
@@ -47,7 +49,7 @@ Use only materials you can access. Keep progress in this chat unless asked.
 I want to learn how two descriptions of the same event can both be true.
 ```
 
-For a longer, self-contained prompt, see [Build from source](#build-from-source).
+Or [download the portable prompt](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.0/adaptive-tutor-portable.md), paste the Markdown into a new chat and add your learning goal.
 
 </details>
 

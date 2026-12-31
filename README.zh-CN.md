@@ -16,6 +16,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24634f" alt="MIT 许可证"></a>
 </p>
 
+**[v1.0.0 发布说明](https://github.com/LXTimer/adaptive-tutor/releases/tag/v1.0.0)** · [完整 Skill 安装包（ZIP）](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.0/adaptive-tutor.zip) · [便携版 Prompt（Markdown）](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.0/adaptive-tutor-portable.md)
+
 > **你**　我把 x² = x 两边同时除以 x，得到 1。只给一个提示。
 >
 > **助手**　这一步除法成立，x 得满足什么条件？
@@ -24,7 +26,7 @@
 
 ## 快速开始
 
-**使用 Codex 或 Claude Code？** [下载仓库源码 ZIP](https://github.com/LXTimer/adaptive-tutor/archive/refs/heads/main.zip) 并解压。找到直接包含 `SKILL.md` 的文件夹，将它改名为 `adaptive-tutor`，再整个移到项目内对应的目录。无需构建。
+**使用 Codex 或 Claude Code？** 下载[完整安装包](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.0/adaptive-tutor.zip)，解压到下方对应的项目目录。压缩包已包含 `adaptive-tutor` 文件夹，无需改名或构建。
 
 - [Codex](https://learn.chatgpt.com/docs/build-skills) 用 `.agents/skills/`，输入 `$adaptive-tutor` 调用。
 - [Claude Code](https://code.claude.com/docs/en/skills) 用 `.claude/skills/`，输入 `/adaptive-tutor` 调用。
@@ -47,7 +49,7 @@ $adaptive-tutor 陪我用法语练习在咖啡馆点餐。
 我想学会判断，为什么对同一件事的两种不同描述可能都成立。
 ```
 
-如果需要更完整的独立提示词，可以[从源码构建便携版](#从源码构建)。
+也可以[下载便携版 Prompt](https://github.com/LXTimer/adaptive-tutor/releases/download/v1.0.0/adaptive-tutor-portable.md)，将 Markdown 全文粘贴到新对话中，再写下你的学习目标。
 
 </details>
 
