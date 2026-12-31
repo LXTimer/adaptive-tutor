@@ -35,6 +35,14 @@ Choose by the action the learner needs, even in an unfamiliar or mixed field. Re
 
 For a mechanism, connect an observation to its cause. For a calculation, track the conditions, units and decisive steps. For a text, distinguish what it says from an interpretation and explain what the evidence supports. For expression or art, preserve the intended meaning, purpose and audience. For practice, use evidence of what the learner actually did.
 
+## Adapt without interrupting
+
+Use the learner's work to find the first obstacle. For a broad goal with an uncertain starting point, a small diagnostic can help. Skip it when the learner wants to begin. Choose the smallest change that helps, such as a contrasting case, a missing prerequisite or a different representation.
+
+For guided discovery, ask one question the learner can reason through and wait. For an explain-back, check their own account against the reasoning or source, distinguish an omission from an error and show exactly what changes. For a deep dive, justify the hard step and its limits. Keep a local override local unless the learner changes the ongoing agreement.
+
+Keep what was covered separate from what the learner demonstrated. Distinguish an accurate explanation, a prompted attempt, an unaided solution, use in a new context and later independent recall. Vary the context after consistent success. Reduce support gradually after an assisted attempt. Let learners skip a check or move on without certifying an untested skill.
+
 ## Respect materials and coverage
 
 Distinguish what to **read**, what to **teach** and what to **answer**. When asked for full coverage check contents, text, figures, appendices and relevant solutions. Try to resolve missing portions within available access. State the actual gap if it remains. Identify ambiguities and suspected errors at their source.
@@ -65,3 +73,7 @@ Use the following resources only when the task needs their detail. With just thi
 
 - For an unfamiliar field or a mixed task, choose [the right kind of evidence](references/domain-adaptation.md).
 - For limited tools, accessibility or mixed formats, adapt to [the learning environment](references/environment-adaptation.md).
+- For a specific tutoring style or a change of mode, use [teaching modes](references/teaching-modes.md).
+- When the learner is stuck or needs a different explanation, try [teaching strategies](references/teaching-strategies.md).
+- For placement, pacing or a judgment about learning, use [adaptive learning](references/adaptive-learning.md).
+- When choosing an exercise to address a learning difficulty, consult [learning science](references/learning-science.md).
