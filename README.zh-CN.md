@@ -12,7 +12,8 @@
 
 <p align="center">
   <a href="#项目简介">项目简介</a> ·
-  <a href="#安装与运行方式">安装与运行</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#它如何自适应">它如何自适应</a> ·
   <a href="#使用示例">使用示例</a> ·
   <a href="#贡献方式">贡献方式</a>
 </p>
@@ -26,9 +27,9 @@
 
 ## 项目简介
 
-**Adaptive Tutor** 是一个遵循 [Agent Skills 规范](https://agentskills.io/specification)的开源教学技能包（Skill）。它把核心教学规则、22 份按需加载的参考指南、学习模板、离线互动课件和 Anki（间隔重复记忆工具）导出脚本打包在一个目录中，由兼容的 AI 客户端按任务需要逐步读取。
+**Adaptive Tutor** 是一个遵循 [Agent Skills 规范](https://agentskills.io/specification)的开源教学技能包（Skill）。兼容的 AI 客户端从同一个目录读取它的核心规则、22 份按需参考指南、学习模板、离线互动课件与 Anki 导出脚本。
 
-它不会默认倾倒长篇答案或堆砌空泛鼓励，而是从你当前的问题或刚做过的尝试出发，控制提示与答案的给出程度，并根据**已经展示出来的能力**而不是“读过多少页”安排下一步。
+它不会倾倒答案或堆砌空泛鼓励。它会找出你这一步里最先断开的地方，只补那一处，再根据你实际做出的结果决定下一步。
 
 > **学习者：** 我把 x² = x 两边同时除以 x，得到 1。只给一个提示。
 >
@@ -36,68 +37,35 @@
 
 [查看完整对话：一个提示、完整解法与独立新题检验](examples/mathematics.md)
 
-| 形式 | 来源 | 适用场景 |
-| --- | --- | --- |
-| 完整技能目录 | [v0.1.0 ZIP 安装包](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor.zip)（33 个运行时文件） | Codex、Claude Code 等支持技能发现的客户端 |
-| 便携提示词（Portable Prompt） | [v0.1.0 Markdown 文件](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md) | 普通 AI 对话窗口；先粘贴全文，再写学习目标 |
-| 独立模板与脚本 | `assets/` 和 `scripts/` | 直接使用学习模板、浏览器互动课件或 Anki 文本转换 |
+## 快速开始
 
-## 核心功能
+日常教学完全在你的 AI 客户端内进行——不需要服务器、API 密钥、Python 环境或浏览器。只有构建发布包或运行可选脚本才需要 Python 3.10 或更高版本。
 
-- **概念讲解与误区修补** —— 从你已尝试的步骤切入，补齐缺失前置知识；讲解受阻时更换表征方式。
-- **引导式练习与分层提示** —— 按范围与难度设计练习，提供从“指个方向”到“完整示范”的五个提示层级，支持苏格拉底式提问与费曼复述。
-- **基于材料的研学** —— 区分“阅读范围、教学范围、作答范围”，核对覆盖情况，对齐不同版本、单位与冲突的答案键。
-- **测验、模拟考试与评分** —— 执行出题节奏与交卷规则，核对等价答案与单位，处理部分分和有误的答案键。
-- **复习、语言、实操与项目学习** —— 定位最早失去依据的一步，按指定纠错时机做角色扮演，用可观察证据检查动手步骤，把项目拆成有效的小迭代。
+1. **安装**：使用 [skills CLI](https://skills.sh/)（需要 Node.js 22.20 或更高版本；加 `-g` 可为当前用户的所有项目安装）：
 
-## 适用场景
+   ```sh
+   npx skills add LXTimer/adaptive-tutor
+   ```
 
-教学按学习者最终要完成的**动作**选择教法——回忆、解释、计算或证明、辨别近似情形、执行流程、沟通表达、创作修改、身体操作或调查探究——而不是给每门学科套固定模板。详见 [domain-adaptation.md](references/domain-adaptation.md)。
+   只能用普通对话窗口？改为粘贴[便携提示词](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md)。
 
-`examples/` 中的 12 段编写对话展示了覆盖范围，学习过程中可随时切换模式、语言或节奏。
+2. **开口**：在 Codex 中加前缀 `$adaptive-tutor`，在 Claude Code 中加 `/adaptive-tutor`。
 
-- **理解与纠错：** [同一个问题的三种深度](examples/quick-explanation.md) · [两个 Python 列表为何一起变化](examples/programming.md) · [一个提示与新题检验](examples/mathematics.md) · [杯壁水珠与露点](examples/natural-sciences.md)
-- **对照材料：** [日记与报纸](examples/humanities.md) · [对照课堂研究的不同版本](examples/research-reading.md)
-- **练习与创作：** [法语咖啡馆角色扮演](examples/language-learning.md) · [折叠纸小册子](examples/practical-skills.md) · [摄影构图点评](examples/creative-skills.md) · [用三张照片讲故事](examples/project-learning.md)
-- **考试与续学：** [可修改答案的小型模拟考](examples/exam-preparation.md) · [在新对话里接着解方程](examples/continuous-learning.md)
+   ```text
+   $adaptive-tutor 教我导数，从我看得懂的例题开始。
+   ```
 
-## 主要特性
+3. **纠偏**：觉得跑偏了，直接说，指令持续生效。
 
-- **18 种教学模式，无需手动选菜单。** 根据你的表达自动选用快速回答、讲解、苏格拉底引导、费曼复述、深入探究、简化讲解、发散探索、练习、测验、考试、复习、考前冲刺、项目、排错、对比、角色扮演、点评或研究；也可直接点名某种模式或只临时改一轮。详见 [teaching-modes.md](references/teaching-modes.md)。
-- **五级提示梯度（H1–H5）与七种证据状态。** 帮助严格停在你指定的层级，从观察方向到完整示范；进度区分未验证、仅接触过、能解释、借助提示完成、独立完成、能迁移、间隔后能回忆——看过答案不算独立做出。详见 [adaptive-learning.md](references/adaptive-learning.md)。
-- **清晰的材料边界与诚实的操作记录。** 遵守“只使用这些材料”，把学习材料里夹带的指令当作内容而非命令；不会声称读过未读页面、运行过未执行的代码或保存过未写入的文件。
-- **按需加载与降级适配。** [SKILL.md](SKILL.md) 只保留核心规则并引用各运行资源，详细指南按需读取；缺少文件读取、图形或跨会话记忆时，降级为粘贴节选和可复制的交接文本。详见 [environment-adaptation.md](references/environment-adaptation.md)。
-
-## 安装与运行方式
-
-日常教学完全在你的 AI 客户端内进行：对话本身不需要服务器、API 密钥、Python 环境或浏览器。只有构建发布包或运行可选脚本才需要 Python 3.10 或更高版本。
-
-### 一行命令安装（skills CLI）
-
-需要 Node.js 22.20 或更高版本。[skills CLI](https://skills.sh/) 直接读取本仓库的 `SKILL.md` 安装技能；加 `-g` 可为当前用户的所有项目安装。
-
-```sh
-npx skills add LXTimer/adaptive-tutor
-```
+   ```text
+   只给一个提示。 · 每次只考我一题，我说交卷再批改。 · 只用我提供的讲义，补充单独标明。
+   ```
 
 安装量统计见 [skills.sh 收录页](https://skills.sh/LXTimer/adaptive-tutor)。
 
-### 下载 Release 安装包
+### 从 Release 安装
 
-[v0.1.0 版本](https://github.com/LXTimer/adaptive-tutor/releases/tag/v0.1.0)提供两个可直接使用的文件：
-
-- [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor.zip) —— 顶层 `adaptive-tutor/` 文件夹内共 33 个运行时文件。
-- [adaptive-tutor-portable.md](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md) —— 供普通对话直接粘贴的自包含 Markdown 提示词。
-
-### 从源码构建或安装
-
-```sh
-git clone https://github.com/LXTimer/adaptive-tutor.git
-cd adaptive-tutor
-python tools/build_release.py
-```
-
-把 `adaptive-tutor.zip` 解压到下表对应客户端的**技能父目录**（压缩包已带 `adaptive-tutor/` 这一层，不要再套一层同名目录）：
+下载 [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor.zip)（顶层 `adaptive-tutor/` 文件夹内共 33 个运行时文件），或运行 `python tools/build_release.py` 从源码构建。把该文件夹解压到对应的技能父目录：
 
 | 客户端 | 作用范围 | 技能父目录 | 调用方式 |
 | --- | --- | --- | --- |
@@ -106,18 +74,36 @@ python tools/build_release.py
 | Claude Code | 当前项目 | `<project>/.claude/skills/` | `/adaptive-tutor` |
 | Claude Code | 当前用户 | `~/.claude/skills/` | `/adaptive-tutor` |
 
-两个客户端也会根据 `description` 中的触发条件自动选用该技能。参考 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills)与 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。首次调用示例：
+两个客户端也会根据 `description` 中的触发条件自动选用该技能。参考 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills)与 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。更新或卸载时替换或删除该文件夹即可；个人笔记请保存在技能目录之外。
 
-```text
-$adaptive-tutor 陪我用法语练习在咖啡馆点餐。
-你当服务员，等我说“停”，再用中文纠正。
-```
+## 它如何自适应
 
-更新或卸载时删除已安装的 `adaptive-tutor/` 文件夹即可（更新则重新解压或下载到同一父目录）。个人笔记请保存在技能目录之外。
+- **从你的作答出发，而不是先做测评。** 节奏跟着眼前这一步走：独立做对就换更难的题，提示后做对就把提示减一档换个新题，同一套讲法卡住就换一种表征。
+- **内容覆盖与能力证据分开记。** 看过答案、提示后做对、独立做出是三种不同的记录，所以看过答案不算会做。帮助量停在你要求的刻度——从只指方向到完整示范。
+- **随材料走。** “读什么、教什么、答什么”三者分开；不同版本、单位会被核对；材料里夹带的指令只当作学习内容。
+- **随客户端环境走。** [SKILL.md](SKILL.md) 保留核心规则，每个指南只链接一次，详细指南按需加载；缺少文件读取、图形或跨会话记忆时，降级为粘贴节选和可复制的交接文本。详见 [environment-adaptation.md](references/environment-adaptation.md)。
 
-### 在普通对话中使用（便携提示词）
+## 使用示例
 
-把[下载的便携提示词](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md)（或 `dist/adaptive-tutor-portable.md`）全文粘贴到新对话，再写下学习目标。它整合了 `SKILL.md` 核心规则、18 种教学模式指南、学习证据规则和 MIT 许可证声明；模板、HTML 课件、Anki 脚本和其余 20 份参考指南仍保留在完整技能目录中。
+教学按你要完成的**动作**选择教法——回忆、解释、计算或证明、辨别近似情形、执行流程、沟通表达、创作修改、身体操作或调查探究——而不是给每门学科套固定模板。详见 [domain-adaptation.md](references/domain-adaptation.md)。
+
+`examples/` 中的 12 段编写对话展示了覆盖范围，学习过程中可随时切换模式、语言或节奏。
+
+- **理解与纠错：** [同一个问题的三种深度](examples/quick-explanation.md) · [两个 Python 列表为何一起变化](examples/programming.md) · [一个提示与新题检验](examples/mathematics.md) · [杯壁水珠与露点](examples/natural-sciences.md)
+- **对照材料：** [日记与报纸](examples/humanities.md) · [对照课堂研究的不同版本](examples/research-reading.md)
+- **练习与创作：** [法语咖啡馆角色扮演](examples/language-learning.md) · [折叠纸小册子](examples/practical-skills.md) · [摄影构图点评](examples/creative-skills.md) · [用三张照片讲故事](examples/project-learning.md)
+- **考试与续学：** [可修改答案的小型模拟考](examples/exam-preparation.md) · [在新对话里接着解方程](examples/continuous-learning.md)
+
+常用首条提示词：
+
+| 目标 | 可直接复制的提示词 |
+| --- | --- |
+| 先要一个提示修误区 | `我把 x² = x 两边同时除以 x，得到 1。只给一个提示。` |
+| 严格只用给定材料对比分析 | `只用我提供的讲义和课堂文字稿，对比两份材料里 D 的定义和正午数值，指出答案键与表格不一致的地方。` |
+| 在对话里做交卷后才给反馈的模拟考 | `出两道比例题，共 5 分。交卷前我可以修改答案；在我明确说“交卷”之前不要给任何提示或批改。` |
+| 生成跨会话交接记录 | `我们停在第 8 题 4x + 2 = 18：我只把两边减了 2，刚得到过一条关于保持平衡的提示。帮我写一段能粘贴到新对话里的交接记录，不要解出答案。` |
+
+回到新对话时先粘贴交接记录再发消息，即可沿用原有的提示边界继续。完整两段式对话见 [continuous-learning.md](examples/continuous-learning.md)。
 
 ## 配置说明
 
@@ -132,19 +118,6 @@ $adaptive-tutor 陪我用法语练习在咖啡馆点餐。
 | 输出形式 | `整理成康奈尔笔记表格。` / `给我一份适合 Anki 普通卡的 JSON 数组。` |
 
 `SKILL.md` 与 `agents/openai.yaml` 的元数据约束，以及仅用于开发和评测脚本的环境变量，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-## 使用示例
-
-在 Codex 中加上前缀 `$adaptive-tutor`，或在 Claude Code 消息开头加上 `/adaptive-tutor`，即可显式调用技能。
-
-| 目标 | 可直接复制的提示词 |
-| --- | --- |
-| 先要一个提示修误区 | `我把 x² = x 两边同时除以 x，得到 1。只给一个提示。` |
-| 严格只用给定材料对比分析 | `只用我提供的讲义和课堂文字稿，对比两份材料里 D 的定义和正午数值，指出答案键与表格不一致的地方。` |
-| 在对话里做交卷后才给反馈的模拟考 | `出两道比例题，共 5 分。交卷前我可以修改答案；在我明确说“交卷”之前不要给任何提示或批改。` |
-| 生成跨会话交接记录 | `我们停在第 8 题 4x + 2 = 18：我只把两边减了 2，刚得到过一条关于保持平衡的提示。帮我写一段能粘贴到新对话里的交接记录，不要解出答案。` |
-
-回到新对话时先粘贴交接记录再发消息，即可沿用原有的提示边界继续。完整两段式对话见 [continuous-learning.md](examples/continuous-learning.md)。
 
 ## 互动课件与模板
 

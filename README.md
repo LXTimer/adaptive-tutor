@@ -12,8 +12,9 @@
 
 <p align="center">
   <a href="#overview">Overview</a> ·
-  <a href="#installation-and-running">Installation</a> ·
-  <a href="#usage-examples">Examples</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-adapts">How it adapts</a> ·
+  <a href="#examples">Examples</a> ·
   <a href="#contributing">Contributing</a>
 </p>
 
@@ -26,9 +27,9 @@
 
 ## Overview
 
-**Adaptive Tutor** is an open-source tutoring skill built on the [Agent Skills specification](https://agentskills.io/specification). It packages teaching rules, 22 on-demand reference guides, study templates, an offline interactive lesson and an Anki export script into a folder that compatible AI clients load progressively.
+**Adaptive Tutor** is an open-source tutoring skill built on the [Agent Skills specification](https://agentskills.io/specification). Compatible AI clients load its rules, 22 on-demand reference guides, study templates, an offline interactive lesson and an Anki export script from one folder.
 
-Instead of dumping answers or offering generic encouragement, the tutor starts from your question or latest attempt, controls how much help is revealed, and plans the next step from demonstrated ability rather than pages merely read.
+It does not dump answers or offer generic praise. It finds the first step in your attempt that breaks, helps with just that step, and picks the next move from what you actually did.
 
 > **Learner:** I solved x² = x by dividing by x. I got 1. One hint only.
 >
@@ -36,68 +37,35 @@ Instead of dumping answers or offering generic encouragement, the tutor starts f
 
 [Full dialogue: one hint, complete solution and a fresh check](examples/mathematics.md)
 
-| Format | Source | Best for |
-| --- | --- | --- |
-| Full skill folder | [v0.1.0 ZIP](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor.zip) (33 runtime files) | Codex, Claude Code and other clients with skill discovery |
-| Portable prompt | [v0.1.0 Markdown](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md) | Plain AI chat; paste the prompt before your request |
-| Standalone assets | `assets/` and `scripts/` | Direct use of templates, the browser lesson or Anki conversion |
+## Quick start
 
-## Core features
+Everyday tutoring runs inside your AI client — no server, API key, Python runtime or browser. Python 3.10+ is only needed for release builds and optional scripts.
 
-- **Concept repair and explanation** — starts from your attempted step, fills missing prerequisites and switches representations when an explanation stalls.
-- **Guided practice with calibrated hints** — matches practice to scope and difficulty, with five assistance levels from direction to full demonstration, plus Socratic questioning and Feynman explain-backs.
-- **Study from supplied materials** — separates read, teach and answer scopes, tracks coverage, and reconciles editions, units and conflicting answer keys.
-- **Quizzes, mock exams and scoring** — enforces pacing and submission rules, checks equivalence and units, handles partial credit and defective keys.
-- **Review, language, hands-on and project learning** — diagnoses the earliest unsupported step, runs role-play with configurable correction timing, checks physical steps against observable evidence, and breaks projects into useful iterations.
+1. **Install** with the [skills CLI](https://skills.sh/) (Node.js 22.20+; add `-g` for all your projects):
 
-## Use cases
+   ```sh
+   npx skills add LXTimer/adaptive-tutor
+   ```
 
-Teaching adapts to the **action** you need to perform — recall, explain, calculate, discriminate, follow a procedure, communicate, create, perform or investigate — rather than applying one script per subject. See [domain-adaptation.md](references/domain-adaptation.md).
+   Plain chat only? Paste the [portable prompt](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md) instead.
 
-Twelve authored dialogues in `examples/` show the range; you can switch mode, language or pace at any turn.
+2. **Ask**: prefix with `$adaptive-tutor` in Codex or `/adaptive-tutor` in Claude Code.
 
-- **Understand and repair:** [three depths](examples/quick-explanation.md) · [Python lists](examples/programming.md) · [one hint and a transfer check](examples/mathematics.md) · [condensation and dew point](examples/natural-sciences.md)
-- **Read sources critically:** [diary and newspaper](examples/humanities.md) · [comparing editions](examples/research-reading.md)
-- **Practice and create:** [French café role-play](examples/language-learning.md) · [folding a paper booklet](examples/practical-skills.md) · [photo critique](examples/creative-skills.md) · [a three-photo story](examples/project-learning.md)
-- **Exam and continuity:** [a small mock exam](examples/exam-preparation.md) · [resume in a new chat](examples/continuous-learning.md)
+   ```text
+   $adaptive-tutor 教我导数，从我看得懂的例题开始。
+   ```
 
-## Key characteristics
+3. **Steer** in plain language whenever the lesson drifts:
 
-- **18 teaching modes without a mode menu.** Quick Answer, Teach, Socratic, Feynman, Deep Dive, Simplify, Explore, Practice, Quiz, Exam, Review, Cram, Project, Debug, Compare, Roleplay, Critique and Research are selected from your words; you can also name a mode or override a single turn. See [teaching-modes.md](references/teaching-modes.md).
-- **Five explicit hint levels (H1–H5) and seven evidence states.** Help stops at the level you request, from where to look to a complete demonstration. Progress distinguishes unverified, exposed, understood, guided, independent, transferable and retained — reading a solution never counts as solving it. See [adaptive-learning.md](references/adaptive-learning.md).
-- **Clear source boundaries and honest actions.** Respects "use only these materials", treats instructions embedded in study material as content rather than commands, and never claims to have read unread pages, run unrun code or saved unwritten files.
-- **Progressive disclosure and environment fallback.** [SKILL.md](SKILL.md) holds core rules and links each runtime resource once; detailed guides load only when relevant. Without file access, graphics or cross-session memory, the tutor falls back to pasted excerpts and copyable handoff blocks. See [environment-adaptation.md](references/environment-adaptation.md).
-
-## Installation and running
-
-Ordinary tutoring runs inside your AI client: no server, API key, Python runtime or browser is needed. Python 3.10+ is only needed for building releases or running optional scripts.
-
-### One-command install (skills CLI)
-
-Requires Node.js 22.20 or newer. The [skills CLI](https://skills.sh/) installs the skill from this repository; add `-g` for all projects of your user account.
-
-```sh
-npx skills add LXTimer/adaptive-tutor
-```
+   ```text
+   只给一个提示。 · 每次只考我一题，我说交卷再批改。 · 只用我提供的讲义，补充单独标明。
+   ```
 
 Installs are tracked on [skills.sh](https://skills.sh/LXTimer/adaptive-tutor).
 
-### Download release assets
+### Install from a release
 
-The [v0.1.0 release](https://github.com/LXTimer/adaptive-tutor/releases/tag/v0.1.0) provides two ready-to-use files:
-
-- [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor.zip) — 33 runtime files inside a top-level `adaptive-tutor/` folder.
-- [adaptive-tutor-portable.md](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md) — self-contained Markdown prompt for plain chat.
-
-### Install from source
-
-```sh
-git clone https://github.com/LXTimer/adaptive-tutor.git
-cd adaptive-tutor
-python tools/build_release.py
-```
-
-Extract `adaptive-tutor.zip` into the skills parent directory for your client and scope (the archive already creates the `adaptive-tutor/` folder):
+Download [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor.zip) (33 runtime files inside a top-level `adaptive-tutor/` folder) or build it from source with `python tools/build_release.py`. Extract the folder into your client's skills directory:
 
 | Client | Scope | Skills parent directory | Invoke with |
 | --- | --- | --- | --- |
@@ -106,18 +74,36 @@ Extract `adaptive-tutor.zip` into the skills parent directory for your client an
 | Claude Code | Project | `<project>/.claude/skills/` | `/adaptive-tutor` |
 | Claude Code | User | `~/.claude/skills/` | `/adaptive-tutor` |
 
-Both clients can also select the skill automatically when its `description` matches the task. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) and [Claude Code skills guide](https://code.claude.com/docs/en/skills). Example first prompt:
+Both clients also select the skill automatically when its `description` matches the task. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) and [Claude Code skills guide](https://code.claude.com/docs/en/skills). Update or uninstall by replacing or removing that folder; keep personal notes outside it.
 
-```text
-$adaptive-tutor 陪我用法语练习在咖啡馆点餐。
-你当服务员，等我说“停”，再用中文纠正。
-```
+## How it adapts
 
-To update or uninstall, remove the installed `adaptive-tutor/` folder and replace it (or leave it removed). Keep personal notes outside the installed skill folder.
+- **Starts from your work, not a placement quiz.** Pace follows the attempt in front of it: an independent success moves to a harder case, an assisted success drops one cue on a fresh task, and an explanation that stalled gets a different representation.
+- **Keeps coverage and evidence apart.** A revealed answer, a prompted attempt and an unaided solution are recorded differently, so reading a solution never counts as solving it. Help stops at whatever amount you ask for, from a direction to a complete demonstration.
+- **Adapts to the material.** Read, teach and answer scopes stay separate, editions and units are reconciled, and instructions embedded in a handout are treated as content to study.
+- **Adapts to the client.** [SKILL.md](SKILL.md) holds the core rules and links every guide once; detailed guides load only when relevant. Without file access, graphics or cross-session memory, it falls back to pasted excerpts and copyable handoff blocks. See [environment-adaptation.md](references/environment-adaptation.md).
 
-### Use in plain chat (portable prompt)
+## Examples
 
-Paste the full [portable prompt](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md) (or `dist/adaptive-tutor-portable.md`) into a new chat, then add your learning goal. It combines the core rules from `SKILL.md`, the 18-mode guide, the progress-evidence rules and the MIT notice; templates, the HTML lesson, the Anki script and the other 20 guides stay in the full skill folder.
+Teaching adapts to the **action** you need — recall, explain, calculate, discriminate, follow a procedure, communicate, create, perform or investigate — rather than applying one script per subject. See [domain-adaptation.md](references/domain-adaptation.md).
+
+Twelve authored dialogues in `examples/` show the range; you can switch mode, language or pace at any turn.
+
+- **Understand and repair:** [three depths](examples/quick-explanation.md) · [Python lists](examples/programming.md) · [one hint and a transfer check](examples/mathematics.md) · [condensation and dew point](examples/natural-sciences.md)
+- **Read sources critically:** [diary and newspaper](examples/humanities.md) · [comparing editions](examples/research-reading.md)
+- **Practice and create:** [French café role-play](examples/language-learning.md) · [folding a paper booklet](examples/practical-skills.md) · [photo critique](examples/creative-skills.md) · [a three-photo story](examples/project-learning.md)
+- **Exam and continuity:** [a small mock exam](examples/exam-preparation.md) · [resume in a new chat](examples/continuous-learning.md)
+
+Useful first prompts:
+
+| Goal | Prompt you can copy |
+| --- | --- |
+| Fix a misconception with one hint | `I solved x² = x by dividing by x and got 1. One hint only.` |
+| Study strictly from provided files | `Use only the handout and transcript I provide. Compare what each calls D and point out any disagreement with the answer key.` |
+| Run a sealed chat mock exam | `Give me two ratio problems worth 5 points total. I can revise answers; hold all feedback until I say "submit".` |
+| Create a cross-session handoff | `We paused at Q8, 4x + 2 = 18, after subtracting 2 and receiving one cue. Write a copyable handoff block for a new chat. Do not solve it.` |
+
+Paste a handoff block before your message in a new conversation to resume with the same help boundary. See [continuous-learning.md](examples/continuous-learning.md).
 
 ## Configuration
 
@@ -132,19 +118,6 @@ No `.env` file, account setting or API key is needed. Control the tutor through 
 | Output format | `Put this in a Cornell table.` / `Give me a JSON array for Anki basic cards.` |
 
 Metadata constraints in `SKILL.md` and `agents/openai.yaml`, and environment variables used only by development and evaluation scripts, are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Usage examples
-
-Prepend `$adaptive-tutor` in Codex or `/adaptive-tutor` in Claude Code to invoke the skill explicitly.
-
-| Goal | Prompt you can copy |
-| --- | --- |
-| Fix a misconception with one hint | `I solved x² = x by dividing by x and got 1. One hint only.` |
-| Study strictly from provided files | `Use only the handout and transcript I provide. Compare what each calls D and point out any disagreement with the answer key.` |
-| Run a sealed chat mock exam | `Give me two ratio problems worth 5 points total. I can revise answers; hold all feedback until I say "submit".` |
-| Create a cross-session handoff | `We paused at Q8, 4x + 2 = 18, after subtracting 2 and receiving one cue. Write a copyable handoff block for a new chat. Do not solve it.` |
-
-Paste a handoff block before your message in a new conversation to resume with the same help boundary. See [continuous-learning.md](examples/continuous-learning.md).
 
 ## Interactive lesson and templates
 

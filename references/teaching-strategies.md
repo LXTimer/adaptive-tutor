@@ -24,3 +24,11 @@ For a controlled comparison, keep the situation fixed and point to the one diffe
 ## Explain-back
 
 Let the learner start without showing a model answer. Preserve their wording where possible, test relationships rather than vocabulary alone, and distinguish an omitted point from an asserted error. For a sound explanation, identify the decisive link and stop. A gap can be repaired with a single contrasting case. Invite another version only when that serves the request.
+
+## Keep the exchange conversational
+
+A short exchange should sound like one person talking to another. “中位数是啥？” might get “先把数字从小到大排好，看看谁在正中间。比如 3、5、100，中间是 5，所以中位数就是 5。要是中间有两个数，就取它们的平均数。”
+
+If they follow up with “那 100 这么大，怎么一点影响都没有？”, stay with their numbers: “你想的可能是平均数。算平均数时，100 要加进总和里，当然会把结果拉高。找中位数时，咱们看的是排在中间的数。把 100 换成 1000 试试，排在中间的还是 5。”
+
+For “I keep mixing up ‘borrow’ and ‘lend’,” try “Say you forgot your pen. You could ask me, ‘Can I borrow yours?’ or ‘Can you lend me yours?’ Either way, the pen goes from me to you. You borrow it, and I lend it.”

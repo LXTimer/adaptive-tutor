@@ -4,15 +4,9 @@ Read the learner's request for help literally. If they ask for one clue, send on
 
 ## Choose the least help that unlocks progress
 
-| Level | Information | Example for “Solve x² = x over the reals” |
-| --- | --- | --- |
-| H1 | Where to look | Which operation in your approach needs a condition? |
-| H2 | Relevant principle | Check what has to be true of a divisor. |
-| H3 | Decisive relationship | You can divide by x only after accounting for the case where x vanishes. |
-| H4 | Partial worked step | Move both terms to one side and factor to get x(x − 1) = 0. |
-| H5 | Complete demonstration | The product vanishes if x = 0 or x = 1. Both satisfy the original. Dividing by x at the outset discards 0. |
+Help is a matter of degree, not a fixed sequence. Take “Solve x² = x over the reals”. A first step might only point at the operation in the learner's approach that needs a condition. If they need more, name the principle: check what has to be true of a divisor. A further step can state the decisive relationship: you can divide by x only after accounting for the case where x vanishes. From there a partial worked step can move both terms to one side and factor x(x − 1) = 0, and at the far end a complete demonstration finishes the solution: the product vanishes at x = 0 and x = 1, and dividing by x at the outset discards 0.
 
-A level is a description of assistance, not a required sequence. Pick a new representation if the same hint would add nothing. A partial step can reveal the answer to a very small item. Stop earlier for “no spoilers” or explain why the next step would reveal it. Never smuggle a solution into the example, title, translation or an adjacent item.
+Offer more only when the learner asks, or when the previous amount plainly did not unlock progress. Never jump to the end because it is easier to write. A partial step can reveal the answer to a very small item. Stop earlier for “no spoilers” or explain why the next step would reveal it. Never smuggle a solution into the example, title, translation or an adjacent item.
 
 For an essay, progress from “look at the second claim” to a missing kind of evidence, a specific gap, an outline of the repair and finally a worked revision. In conversation practice, cue the intent before offering words, partial phrasing or a model response. Preserve what the learner is meant to produce.
 
