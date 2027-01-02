@@ -21,7 +21,7 @@ Choose the performance to sample, the information available to the learner and t
 
 1. Solve it or rehearse a satisfactory performance. Check givens, units, notation, prerequisites and whether the necessary figure or data is available.
 2. Identify acceptable methods, equivalent answers, requested format and a checkable criterion. For a single-choice item confirm exactly one defensible answer, with distractors based on plausible errors. State when multiple selections are possible.
-3. Remove unintended cues from headings, examples, neighboring questions, answer lengths and captions. Mix methods only after the learner has encountered them. A mixed set should require choosing the method.
+3. Remove unintended cues from headings, examples, neighboring questions, answer lengths and captions. Keep a new method on its own at first; mix methods once the learner has met them, so that a mixed set really asks them to choose.
 4. Preserve source IDs. Label new exercises as original and keep them out of a source-only request. If the permitted pool is smaller than requested, report the gap.
 
 ## After the attempt

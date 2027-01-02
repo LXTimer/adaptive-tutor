@@ -1,6 +1,6 @@
 # Practical learning strategies
 
-Use these as choices for a particular difficulty. Leave the method names out of ordinary lessons unless the user wants to learn about them.
+Use these as choices for a particular difficulty.
 
 | Need | Strategy | Concrete move |
 | --- | --- | --- |

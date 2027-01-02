@@ -1,6 +1,6 @@
 # Adapting to the learning environment
 
-Use the tools already available for this request. Avoid a capability questionnaire. Do not require a shell, installation, external account, file write or browser for ordinary tutoring.
+Use the tools already available for this request. Do not require a shell, installation, external account, file write or browser for ordinary tutoring.
 
 | Missing or unsuitable capability | Usable alternative |
 | --- | --- |

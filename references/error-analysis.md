@@ -17,7 +17,7 @@ Compare the submission with the task, source, allowed methods and evaluation sta
 | Invalid item | Missing information, conflicting conditions or ambiguous key | Withhold or revoke the affected score. Resolve before retesting. |
 | Unknown | Only a final answer or unsupported report | State the limit. Ask for the one step or artifact needed if diagnosis is wanted. |
 
-Use labels internally when a plain explanation is clearer. One attempt rarely distinguishes a slip from a misconception. If an early error propagates, explain the downstream effects together and respect any rule for carry-through credit.
+One attempt rarely distinguishes a slip from a misconception. If an early error propagates, explain the downstream effects together and respect any rule for carry-through credit.
 
 For example, “I cut a strip to 12 cm twice and got two different lengths” does not establish a measurement misconception. Compare the starting point of the ruler and the marks on each strip before suggesting a reason.
 
