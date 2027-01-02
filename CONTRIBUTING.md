@@ -73,7 +73,7 @@ python evals/run_cases.py --ids edge-09 --variants portable --run --out dist/por
 
 Each follow-up uses a fresh process and the preceding transcript. A restart receives only the last tutor reply as conversation history. Reports contain visible responses, tool-read observations, usage and timing. The runner never overwrites a report. Keep logs private. An interrupted run preserves completed cases, which you can omit from a later run using an explicit list of remaining IDs and a new output path.
 
-For a complete comparison, omit `--ids` and use `--variants current baseline none --run --out dist/full.jsonl`. This requests **684 sequential model calls** for the current suite. CI never runs this command. Use [the rubric and scoring worksheet](evals/quality-rubric.md) to review real responses. Include client version, model, task IDs, limitations and observed outcomes with a proposed change.
+For a complete comparison, omit `--ids` and use `--variants current baseline none --run --out dist/full.jsonl`. This requests **693 sequential model calls** for the current suite. CI never runs this command. Use [the rubric and scoring worksheet](evals/quality-rubric.md) to review real responses. Include client version, model, task IDs, limitations and observed outcomes with a proposed change.
 
 ## Design references
 

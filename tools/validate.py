@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "evals"))
 from run_cases import assemble_prompt, load_cases
 
 COVERAGE = {
-    "trigger": 30, "basic": 20, "domain": 30, "environment": 10, "mode": 18,
+    "trigger": 30, "basic": 23, "domain": 30, "environment": 10, "mode": 18,
     "adaptation": 15, "feedback": 15, "visual": 12, "materials": 15,
     "assessment": 20, "conversation": 15, "edge": 10,
 }

@@ -176,7 +176,7 @@ adaptive-tutor/
 ├── assets/                  # 6 Markdown templates + 1 offline HTML lesson
 ├── scripts/export_anki.py   # JSON to Anki TSV exporter
 ├── examples/                # 12 authored dialogues (docs, not packaged)
-├── evals/                   # 210 scenarios, fixtures, runner and tests
+├── evals/                   # 213 scenarios, fixtures, runner and tests
 ├── tools/                   # build_release.py and validate.py
 ├── docs/                    # Banner and lesson screenshots
 ├── .github/workflows/       # CI validation
@@ -197,7 +197,7 @@ adaptive-tutor/
 | Unit tests | `python -m unittest discover -s evals -p "test_*.py" -v` | Python 3.10+ standard library |
 | Anki import / browser lesson | `python evals/check_anki_import.py` / `node evals/test_lesson.cjs` | `anki==26.11` / `playwright-core@1.65.2` + Chrome |
 
-The 210-scenario evaluation suite, optional Codex CLI replay, scoring workflow, browser test commands and metadata rules are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+The 213-scenario evaluation suite, optional Codex CLI replay, scoring workflow, browser test commands and metadata rules are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 

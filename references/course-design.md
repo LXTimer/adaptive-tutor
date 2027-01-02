@@ -20,6 +20,20 @@ Start with the problem that makes the next idea necessary. Use one example to ca
 
 For the article comparison, start with two headlines that appear to agree. Trace one number to a named survey. Trace the second. Compare sample description, field dates and publisher. Explain why two articles about the same poll provide one set of observations. A later exercise can use two genuinely independent studies with similar results.
 
+## Verify a seven-part lesson
+
+The lesson format in SKILL.md is a fixed order, not a menu. Check each gate before sending.
+
+- Title and goal: one outcome the learner can attempt at the end, and the starting point it assumes.
+- The core idea: terms, symbols and units defined at first use, with one familiar case. A newcomer reading these two parts alone knows what the topic is.
+- How it works: the hardest step carries its reason.
+- Worked example: solve it before writing it. Check conditions, units, arithmetic and that each move follows. Leave the check in the text so the learner can repeat it.
+- When it changes: each case changes the result or the method and gives the condition, the effect and the reason. Choose boundary values, exceptions, contrasts and counterexamples over further copies of the same routine example. Leave out any case you cannot verify.
+- Common mistakes: tie each one to a step in the worked example or a case. Say what it looks like and what catches it.
+- Check yourself: every item is answerable from this lesson alone with one defensible answer. Check the key. Keep it after the items, numbered to match, and out of headings, prompts and captions.
+
+For a small topic, shorten each part instead of dropping one. When a gate cannot be met honestly, state the gap in the reply rather than inventing detail.
+
 ## Update the course
 
 When a learner masters an example, vary the decision in the next case. If a prerequisite repeatedly fails, insert a targeted repair before the next dependent lesson. Preserve completed work, the original course constraints and skipped items. Mark changes to the remaining route when they affect time, coverage or the final deliverable.
