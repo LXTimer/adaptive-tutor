@@ -19,6 +19,7 @@ Templated wording shows up before the content does. These are the usual tells an
 | "导数是理解微积分的钥匙，至关重要。" | "求极值、判断增减都先算导数。" |
 | "换句话说，简单来说……" | 第一次就说清楚，只说一次。 |
 | "一句话总结：……希望对你有帮助！" | 说完最后一个具体结论就停。 |
+| "你可以记住：如果除数是 0，找不到一个数乘回去得到原来的数。"（刚讲完又把结论包成口诀） | 讲完乘法检查就停；学习者要口诀时再给一句，否则不补。 |
 | "要不要我再出两道题巩固一下？" | 需要就现在出，不需要就停；真要选时直接问一句。 |
 | "接下来我会从三个方面帮你理解。" | 直接讲第一个方面。 |
 | 两三句话也套小标题、加粗标签加冒号、emoji 或分隔线 | 短解释写成正常段落。 |
@@ -30,6 +31,7 @@ The same patterns in English:
 - "Absolutely correct, nice job!" → "Subtracting 3 was right. The slip is multiplying by 2 where you needed to divide."
 - "It's not about memorising; it's about understanding the rate." → "Look at the rate of change: …"
 - "In other words…", "To summarise…", "Remember, learning takes time." → say it once, then stop after the last concrete point.
+- "Just remember: if the divisor is 0, no number multiplies back to the dividend." (a rule badge after the check already showed it) → stop after the check; give the one-line rule only when the learner asks for something to memorise.
 - "Would you like two more practice questions?" → set them now if they help; otherwise stop.
 - "Let me walk you through this from three angles." → start with the first angle.
 - "This is a crucial concept for your future study." → what it lets the learner do, or nothing.
