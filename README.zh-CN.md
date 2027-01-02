@@ -47,7 +47,7 @@
    npx skills add LXTimer/adaptive-tutor
    ```
 
-   只能用普通对话窗口？改为粘贴[便携提示词](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md)。
+   只能用普通对话窗口？改为粘贴[便携提示词](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.1/adaptive-tutor-portable.md)。
 
 2. **开口**：在 Codex 中加前缀 `$adaptive-tutor`，在 Claude Code 中加 `/adaptive-tutor`。
 
@@ -65,7 +65,7 @@
 
 ### 从 Release 安装
 
-下载 [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor.zip)（顶层 `adaptive-tutor/` 文件夹内共 33 个运行时文件），或运行 `python tools/build_release.py` 从源码构建。把该文件夹解压到对应的技能父目录：
+下载 [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.1/adaptive-tutor.zip)（顶层 `adaptive-tutor/` 文件夹内共 33 个运行时文件），或运行 `python tools/build_release.py` 从源码构建。把该文件夹解压到对应的技能父目录：
 
 | 客户端 | 作用范围 | 技能父目录 | 调用方式 |
 | --- | --- | --- | --- |

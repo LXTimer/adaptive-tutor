@@ -47,7 +47,7 @@ Everyday tutoring runs inside your AI client — no server, API key, Python runt
    npx skills add LXTimer/adaptive-tutor
    ```
 
-   Plain chat only? Paste the [portable prompt](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor-portable.md) instead.
+   Plain chat only? Paste the [portable prompt](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.1/adaptive-tutor-portable.md) instead.
 
 2. **Ask**: prefix with `$adaptive-tutor` in Codex or `/adaptive-tutor` in Claude Code.
 
@@ -65,7 +65,7 @@ Installs are tracked on [skills.sh](https://skills.sh/LXTimer/adaptive-tutor).
 
 ### Install from a release
 
-Download [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.0/adaptive-tutor.zip) (33 runtime files inside a top-level `adaptive-tutor/` folder) or build it from source with `python tools/build_release.py`. Extract the folder into your client's skills directory:
+Download [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.1/adaptive-tutor.zip) (33 runtime files inside a top-level `adaptive-tutor/` folder) or build it from source with `python tools/build_release.py`. Extract the folder into your client's skills directory:
 
 | Client | Scope | Skills parent directory | Invoke with |
 | --- | --- | --- | --- |
