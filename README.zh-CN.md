@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>面向任何学科、语言与实操技能的自适应辅导技能包——从你的问题、你的材料和已验证的能力出发。</strong>
+  <strong>给 Codex、Claude Code 或普通聊天窗口用的家教。你卡在哪一步，它从哪一步接着讲。</strong>
 </p>
 
 <p align="center">
@@ -11,198 +11,124 @@
 </p>
 
 <p align="center">
-  <a href="#项目简介">项目简介</a> ·
-  <a href="#快速开始">快速开始</a> ·
-  <a href="#它如何自适应">它如何自适应</a> ·
-  <a href="#使用示例">使用示例</a> ·
-  <a href="#贡献方式">贡献方式</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/LXTimer/adaptive-tutor/actions/workflows/validate.yml"><img src="https://github.com/LXTimer/adaptive-tutor/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI 验证状态"></a>
+  <a href="https://github.com/geo-lx/adaptive-tutor/actions/workflows/validate.yml"><img src="https://github.com/geo-lx/adaptive-tutor/actions/workflows/validate.yml/badge.svg?branch=main" alt="CI 验证状态"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24634f" alt="MIT 许可证"></a>
-  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Agent_Skills-specification-123f37" alt="Agent Skills 规范"></a>
-  <a href="https://skills.sh/LXTimer/adaptive-tutor"><img src="https://img.shields.io/badge/skills.sh-adaptive--tutor-123f37" alt="已收录至 skills.sh"></a>
+  <a href="https://skills.sh/geo-lx/adaptive-tutor"><img src="https://img.shields.io/badge/skills.sh-adaptive--tutor-123f37" alt="已收录至 skills.sh"></a>
 </p>
 
-## 项目简介
+## 这是什么
 
-**Adaptive Tutor** 是一个遵循 [Agent Skills 规范](https://agentskills.io/specification)的开源教学技能包（Skill）。兼容的 AI 客户端从同一个目录读取它的核心规则、22 份按需参考指南、学习模板、离线互动课件与 Anki 导出脚本。
+平时问 AI 题，它常常直接交出一份完整解答，或者先来一句「好问题！完全正确！」。Adaptive Tutor 是一套写给 AI 的教学 Skill，装进客户端之后，AI 会按家教的方式来带你。
 
-它不会倾倒答案或堆砌空泛鼓励。它会找出你这一步里最先断开的地方，只补那一处，再根据你实际做出的结果决定下一步。
+它会研究你的过程，找到不合理的地方，再针对那一点进行教学。哪一步错了就直接点出来，不会糊弄你。你让它停，它就停；让它只给一个提示，它也不会顺手把后面的解法讲完。想从头学一门知识时（比如发一句「教我导数」），它会讲完概念、推导和例题，把容易出错的情况和常见错法说清楚，最后留几道自测题，答案单独放在末尾。
 
-> **学习者：** 我把 x² = x 两边同时除以 x，得到 1。只给一个提示。
->
-> **老师：** 这一步除法成立，x 得满足什么条件？
+它遵循 [Agent Skills 规范](https://agentskills.io/specification)。
 
-[查看完整对话：一个提示、完整解法与独立新题检验](examples/mathematics.md)
+## 安装和开口
 
-## 快速开始
-
-日常教学完全在你的 AI 客户端内进行——不需要服务器、API 密钥、Python 环境或浏览器。只有构建发布包或运行可选脚本才需要 Python 3.10 或更高版本。
-
-1. **安装**：使用 [skills CLI](https://skills.sh/)（需要 Node.js 22.20 或更高版本；加 `-g` 可为当前用户的所有项目安装）：
-
-   ```sh
-   npx skills add LXTimer/adaptive-tutor
-   ```
-
-   只能用普通对话窗口？改为粘贴[便携提示词](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.1/adaptive-tutor-portable.md)。
-
-2. **开口**：在 Codex 中加前缀 `$adaptive-tutor`，在 Claude Code 中加 `/adaptive-tutor`。
-
-   ```text
-   $adaptive-tutor 教我导数，从我看得懂的例题开始。
-   ```
-
-3. **纠偏**：觉得跑偏了，直接说，指令持续生效。
-
-   ```text
-   只给一个提示。 · 每次只考我一题，我说交卷再批改。 · 只用我提供的讲义，补充单独标明。
-   ```
-
-安装量统计见 [skills.sh 收录页](https://skills.sh/LXTimer/adaptive-tutor)。
-
-### 从 Release 安装
-
-下载 [adaptive-tutor.zip](https://github.com/LXTimer/adaptive-tutor/releases/download/v0.1.1/adaptive-tutor.zip)（顶层 `adaptive-tutor/` 文件夹内共 33 个运行时文件），或运行 `python tools/build_release.py` 从源码构建。把该文件夹解压到对应的技能父目录：
-
-| 客户端 | 作用范围 | 技能父目录 | 调用方式 |
-| --- | --- | --- | --- |
-| Codex | 当前项目 | `<project>/.agents/skills/` | `$adaptive-tutor` |
-| Codex | 当前用户 | `~/.agents/skills/` | `$adaptive-tutor` |
-| Claude Code | 当前项目 | `<project>/.claude/skills/` | `/adaptive-tutor` |
-| Claude Code | 当前用户 | `~/.claude/skills/` | `/adaptive-tutor` |
-
-两个客户端也会根据 `description` 中的触发条件自动选用该技能。参考 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills)与 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。更新或卸载时替换或删除该文件夹即可；个人笔记请保存在技能目录之外。
-
-## 它如何自适应
-
-- **从你的作答出发，而不是先做测评。** 节奏跟着眼前这一步走：独立做对就换更难的题，提示后做对就把提示减一档换个新题，同一套讲法卡住就换一种表征。
-- **内容覆盖与能力证据分开记。** 看过答案、提示后做对、独立做出是三种不同的记录，所以看过答案不算会做。帮助量停在你要求的刻度——从只指方向到完整示范。
-- **随材料走。** “读什么、教什么、答什么”三者分开；不同版本、单位会被核对；材料里夹带的指令只当作学习内容。
-- **随客户端环境走。** [SKILL.md](SKILL.md) 保留核心规则，每个指南只链接一次，详细指南按需加载；缺少文件读取、图形或跨会话记忆时，降级为粘贴节选和可复制的交接文本。详见 [environment-adaptation.md](references/environment-adaptation.md)。
-
-## 使用示例
-
-教学按你要完成的**动作**选择教法——回忆、解释、计算或证明、辨别近似情形、执行流程、沟通表达、创作修改、身体操作或调查探究——而不是给每门学科套固定模板。详见 [domain-adaptation.md](references/domain-adaptation.md)。
-
-`examples/` 中的 12 段编写对话展示了覆盖范围，学习过程中可随时切换模式、语言或节奏。
-
-- **理解与纠错：** [同一个问题的三种深度](examples/quick-explanation.md) · [两个 Python 列表为何一起变化](examples/programming.md) · [一个提示与新题检验](examples/mathematics.md) · [杯壁水珠与露点](examples/natural-sciences.md)
-- **对照材料：** [日记与报纸](examples/humanities.md) · [对照课堂研究的不同版本](examples/research-reading.md)
-- **练习与创作：** [法语咖啡馆角色扮演](examples/language-learning.md) · [折叠纸小册子](examples/practical-skills.md) · [摄影构图点评](examples/creative-skills.md) · [用三张照片讲故事](examples/project-learning.md)
-- **考试与续学：** [可修改答案的小型模拟考](examples/exam-preparation.md) · [在新对话里接着解方程](examples/continuous-learning.md)
-
-常用首条提示词：
-
-| 目标 | 可直接复制的提示词 |
-| --- | --- |
-| 先要一个提示修误区 | `我把 x² = x 两边同时除以 x，得到 1。只给一个提示。` |
-| 严格只用给定材料对比分析 | `只用我提供的讲义和课堂文字稿，对比两份材料里 D 的定义和正午数值，指出答案键与表格不一致的地方。` |
-| 在对话里做交卷后才给反馈的模拟考 | `出两道比例题，共 5 分。交卷前我可以修改答案；在我明确说“交卷”之前不要给任何提示或批改。` |
-| 生成跨会话交接记录 | `我们停在第 8 题 4x + 2 = 18：我只把两边减了 2，刚得到过一条关于保持平衡的提示。帮我写一段能粘贴到新对话里的交接记录，不要解出答案。` |
-
-回到新对话时先粘贴交接记录再发消息，即可沿用原有的提示边界继续。完整两段式对话见 [continuous-learning.md](examples/continuous-learning.md)。
-
-## 配置说明
-
-本技能不需要 `.env` 文件、账号配置或 API 密钥，教学行为通过对话中的自然语言指令调整：
-
-| 配置维度 | 指令示例 |
-| --- | --- |
-| 语言与深度 | `用中文讲，这一题只告诉我结果。` |
-| 提示与答案额度 | `只给一个提示。` / `指个方向就行，先别给公式。` |
-| 测验与考试规则 | `每次只考我一题；我说交卷之前不要给反馈。` |
-| 材料范围 | `只用我提供的讲义，补充内容单独标明。` |
-| 输出形式 | `整理成康奈尔笔记表格。` / `给我一份适合 Anki 普通卡的 JSON 数组。` |
-
-`SKILL.md` 与 `agents/openai.yaml` 的元数据约束，以及仅用于开发和评测脚本的环境变量，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-## 互动课件与模板
-
-### 离线 HTML 互动课件
-
-[assets/interactive-lesson.html](assets/interactive-lesson.html) 既是一节完整的几何互动课，也是生成离线独立网页的模板：CSS 与 JavaScript 全部内联，通过严格的内容安全策略禁止外部资源，无需服务器或网络。先预测，再拖动宽度滑块（或用方向键、Home、End 键）完成三步：看清 24 米围栏、数方格、对照虚线 6 米 × 6 米正方形找出最大面积。
-
-[![互动课件：方格纸上的 5 米 × 7 米花园，拖动宽度滑块时周长保持 24 米](docs/lesson-preview.png)](assets/interactive-lesson.html)
-
-<details>
-<summary><strong>看看练习界面</strong> · 每道题独立保存作答、提示、复习标记与状态</summary>
-
-![练习界面：第 3 题已标记复习，已输入解答，提示已展开而答案仍收起](docs/practice-preview.png)
-
-</details>
-
-练习页在 Q3、Q8、Q12 之间分别保留各自的作答、**Revisit**（稍后复习）标记与提示/答案折叠状态；输入只保存在页面内存中，不自动打分。禁用 JavaScript 时降级为纸笔练习和可折叠自查答案。改编为其他主题见 [interactive-learning.md](references/interactive-learning.md)。
-
-### Markdown 学习模板
-
-| 模板 | 用途 |
-| --- | --- |
-| [study-plan.md](assets/study-plan.md) | 符合时间预算的分次学习计划：目标、材料、检验与降级任务 |
-| [learning-progress.md](assets/learning-progress.md) | 跨会话交接：已完成证据、所受帮助与明确的下一步 |
-| [cornell-notes.md](assets/cornell-notes.md) | 左侧回忆线索、右侧要点与出处 |
-| [knowledge-card.md](assets/knowledge-card.md) | 正面一个回忆线索；展开面写条件、例子、边界与迁移问题 |
-| [mistake-notebook.md](assets/mistake-notebook.md) | 原作答、最后正确一步、偏差、修正与后续检验 |
-| [assessment-rubric.md](assets/assessment-rubric.md) | 评分维度、证据描述与分值权重 |
-
-### Anki 卡片导出
-
-[scripts/export_anki.py](scripts/export_anki.py) 把 UTF-8 纯文本 JSON 笔记列表转为 Anki 可导入的 TSV 文件（Python 3.10+，仅用标准库，不直接读写 Anki 牌库）。先创建 `notes.json`：
-
-```json
-[
-  {"front": "What does ≤ mean?", "back": "Less than or equal to.", "tags": ["math::symbols"]},
-  {"front": "¿Dónde?", "back": "Where?", "tags": ["es"]}
-]
-```
+最简单的方式是用 [skills CLI](https://skills.sh/) 安装（需要 Node.js 22.20+；加 `-g` 则对你所有项目生效）：
 
 ```sh
-python scripts/export_anki.py notes.json notes.txt                  # basic（默认）
-python scripts/export_anki.py terms.json reverse.txt --mode reverse # 双向牌型
-python scripts/export_anki.py cloze.json cloze.txt --mode cloze     # {{c1::triangle}}
+npx skills add geo-lx/adaptive-tutor
 ```
 
-所有笔记先校验再写入，同批次第一字段重复会拒绝导出，HTML 特殊字符会转义，且**绝不覆盖已有文件**。导入设置见 [Anki 文本导入官方指南](https://docs.ankiweb.net/manual/importing/text-files)。
+装好后在对话开头带上技能名：
 
-## 目录结构
+- Codex：`$adaptive-tutor 教我导数，先讲一道例题`
+- Claude Code：`/adaptive-tutor 教我导数，先讲一道例题`
+
+觉得它讲偏了，直接用平时说话的口气纠正，它会照做：
+
+```text
+只给一个提示。
+每次只考我一题，我说交卷再批改。
+只用我给的讲义，补充的内容单独标出来。
+```
+
+普通聊天窗口（网页版 ChatGPT、Kimi 等）没法装技能文件夹时，把[便携提示词](https://github.com/geo-lx/adaptive-tutor/releases/download/v0.1.1/adaptive-tutor-portable.md)整个复制粘贴到对话框开头也能用，只是不能读它自带的模板和脚本。
+
+### 手动下载安装
+
+不想用命令行的话，下载 [adaptive-tutor.zip](https://github.com/geo-lx/adaptive-tutor/releases/download/v0.1.1/adaptive-tutor.zip)，解压出一个 `adaptive-tutor` 文件夹，放进下面对应的位置：
+
+| 客户端 | 只对当前项目生效 | 对所有项目生效 | 怎么叫它 |
+| --- | --- | --- | --- |
+| Codex | `<项目>/.agents/skills/` | `~/.agents/skills/` | `$adaptive-tutor` |
+| Claude Code | `<项目>/.claude/skills/` | `~/.claude/skills/` | `/adaptive-tutor` |
+
+放进去之后，匹配到相关请求时客户端也会自动用它（见 [Codex 文档](https://learn.chatgpt.com/docs/build-skills)与 [Claude Code 文档](https://code.claude.com/docs/en/skills)）。以后更新就换掉这个文件夹，卸载就直接删掉；你自己的笔记不要存进里面。想自己打包最新源码，可以运行 `python tools/build_release.py` 在 `dist/` 里生成。
+
+## 特点
+
+它看你实际做出来的东西决定下一步，不先给你做一套摸底卷，也不按固定的课表硬推。
+
+- 你自己独立做对一道题，下一道会难一点，或者换个没见过的情境让你自己认出来。
+- 靠提示才做对的话，它会换一道相近的新题，这次少给点帮助。刚看过答案不算你自己会了，这点它分得很清。
+- 老卡在同一处，它会换讲法：画个图、举个反例，或者回头补前面漏掉的那块，不把原话再念一遍。
+
+材料也由你说了算。你说「只用这份讲义」，它就不往讲义外乱扯；两份资料说法不一致时，它会把两边摆出来给你看；讲义里夹带的奇怪指令只当课文内容，不会照着执行。没验证过的东西它也不会当成「会了」：跳过的自测题、只看了一眼的解析，都不算独立做出来过。
+
+换了新聊天窗口也不怕断档。让它生成一段交接记录，写清停在哪一题、给过哪些提示，粘到新对话开头就能接着来。
+
+规则细节写在 [adaptive-learning.md](references/adaptive-learning.md) 和 [environment-adaptation.md](references/environment-adaptation.md) 里。
+
+## 你可以直接这样说
+
+`examples/` 里放着 12 段完整对话，看看它实际怎么说话：
+
+- 讲解与纠错：[同一个问题讲三种深度](examples/quick-explanation.md)、[两个 Python 列表为何一起变](examples/programming.md)、[一个提示加一道新题](examples/mathematics.md)、[杯壁水珠与露点](examples/natural-sciences.md)
+- 读材料与核对：[日记和报纸对读](examples/humanities.md)、[两份资料版本不一致](examples/research-reading.md)
+- 动手与表达：[法语咖啡馆角色扮演](examples/language-learning.md)、[折纸小册子](examples/practical-skills.md)、[点评一张照片](examples/creative-skills.md)、[用三张照片讲故事](examples/project-learning.md)
+- 考试与续学：[交卷才批改的小考](examples/exam-preparation.md)、[新窗口接着解方程](examples/continuous-learning.md)
+
+## Anki 卡片导出
+
+[scripts/export_anki.py](scripts/export_anki.py) 把一份 JSON 笔记列表转成 Anki 能导入的 TSV 文件（只用 Python 标准库，不会碰你本地的 Anki 牌库）。列表里每条笔记写正面、背面和可选标签，比如 `[{"front": "≤ 是什么意思？", "back": "小于或等于", "tags": ["math"]}]`。导出前会检查格式、转义特殊字符，并且绝不覆盖已经存在的输出文件。
+
+```sh
+python scripts/export_anki.py notes.json notes.txt
+python scripts/export_anki.py terms.json reverse.txt --mode reverse  # 正反问双向卡
+python scripts/export_anki.py cloze.json cloze.txt --mode cloze       # {{c1::...}} 填空卡
+```
+
+导入步骤看 [Anki 官方文本导入说明](https://docs.ankiweb.net/manual/importing/text-files)。
+
+## 项目结构与构建产物
 
 ```text
 adaptive-tutor/
-├── SKILL.md                 # 核心规则、分流逻辑与 22 份指南链接
-├── agents/openai.yaml       # Codex 显示文案与默认提示词
-├── references/              # 22 份按需读取的教学参考指南
-├── assets/                  # 6 个 Markdown 模板 + 1 个离线 HTML 课件
-├── scripts/export_anki.py   # JSON 转 Anki TSV 导出脚本
-├── examples/                # 12 段示例对话（文档用途，不打包）
-├── evals/                   # 216 个评测用例、夹具、运行器与测试
-├── tools/                   # build_release.py 与 validate.py
-├── docs/                    # 横幅与课件截图
-├── .github/workflows/       # CI 校验工作流
-├── CONTRIBUTING.md
-└── LICENSE
+├── SKILL.md                  # 核心规则入口 + Further guidance 资源路由表
+├── agents/openai.yaml        # Codex 界面显示名称、简介与默认提示词
+├── references/               # 按需加载的教学与领域参考指南（23 份 Markdown）
+├── assets/                   # 6 个 Markdown 学习模板 + 1 个自包含离线 HTML 课件
+├── scripts/export_anki.py    # JSON 转 Anki TSV 的导出脚本（仅用标准库）
+├── examples/                 # 12 段完整示例对话（仅供阅读，不进入发布包）
+├── evals/                    # 评测集、运行器与离线单元测试
+├── tools/                    # build_release.py（打包）与 validate.py（校验）
+└── docs/                     # 横幅与课件截图
 ```
 
-`tools/build_release.py` 只打包 **33 个运行时文件**：`SKILL.md`、`agents/openai.yaml`、`LICENSE`、`references/` 与 `assets/` 下全部文件，以及 `scripts/export_anki.py`。其余文件用于开发、测试与文档说明。
+**按需加载与运行时清单。** 采用渐进式披露（progressive disclosure）：客户端默认只把 `SKILL.md` 注入模型上下文，复杂场景才通过文末 `Further guidance` 的路由表去读对应的 `references/` 指南或模板，避免一次性把全部细则塞进对话。`tools/build_release.py` 直接解析 `SKILL.md` 中指向 `references/`、`assets/`、`scripts/` 的链接来生成运行时文件清单，并要求每个运行时资源在文中恰好被链接一次。加上 `SKILL.md`、`agents/openai.yaml` 和 `LICENSE`，当前清单共 34 个文件，全部放在 ZIP 顶层的 `adaptive-tutor/` 目录下；`examples/`、`evals/`、`docs/` 不会被打包。
 
-## 开发与验证
+**构建与产物一致性。** 便携提示词由同一脚本拼装：`SKILL.md` 在 `Further guidance` 之前的核心规则，内联 `teaching-modes.md` 与 `adaptive-learning.md` 两份高频指南（标题层级下调一级），末尾附 MIT 许可证，因此没有任何本地相对路径依赖。ZIP 内文件使用固定权限与零时间戳元数据写入，保证相同源码产出字节级一致的压缩包；`tools/validate.py --release` 会逐字节比对归档内文件与源码、核对便携提示词与重新生成的文本是否一致。
 
-[CI](.github/workflows/validate.yml) 会构建两种发布格式、校验元数据与本地链接、运行离线单元测试、把导出卡片导入临时 Anki 牌库，并用 Chrome 检查离线课件。
+## 开发与测试
 
-| 检查项 | 命令 | 额外依赖 |
-| --- | --- | --- |
-| 源码校验 | `python tools/validate.py` | `PyYAML>=6,<7` |
-| 构建与产物一致性 | `python tools/build_release.py && python tools/validate.py --release` | `PyYAML>=6,<7` |
-| 单元测试 | `python -m unittest discover -s evals -p "test_*.py" -v` | 仅需 Python 3.10+ 标准库 |
-| Anki 导入 / 浏览器课件 | `python evals/check_anki_import.py` / `node evals/test_lesson.cjs` | `anki==26.11` / `playwright-core@1.65.2` + Chrome |
+提交改动前跑这几条就够覆盖大部分问题：
 
-216 场景评测集、可选的 Codex CLI 回放、评分流程、浏览器测试命令与元数据规则详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+```sh
+python tools/validate.py --release
+python -m unittest discover -s evals -p "test_*.py" -v
+```
 
-## 贡献方式
+第一条会检查元数据、链接、评测集结构，并确认 `dist/` 里的 ZIP 和便携提示词跟源码一字不差（需要 `pip install "PyYAML>=6,<7"`，改源码后先跑 `python tools/build_release.py` 重建）。第二条跑离线单元测试，不需要额外依赖。
 
-欢迎提交贡献。分层边界、运行时索引规则、本地检查、评测流程与设计参考见 [CONTRIBUTING.md](CONTRIBUTING.md)。改动面向用户的接口时，请同步更新 [README.md](README.md) 和 [README.zh-CN.md](README.zh-CN.md)。
+把卡片导进真实 Anki 后端、用 Chrome 跑网页课件测试，以及回放整套评测集的方法，都写在 [CONTRIBUTING.md](CONTRIBUTING.md) 里。[CI](.github/workflows/validate.yml) 每次推送会自动跑一遍。
+
+## 贡献
+
+欢迎提 Issue 和 PR。改代码或规则前先看一眼 [CONTRIBUTING.md](CONTRIBUTING.md) 里的目录分工和本地检查；如果改了用户能看到的功能或用法，记得把 [README.md](README.md) 和 [README.zh-CN.md](README.zh-CN.md) 一起改掉。
 
 ## 许可证
 
-本项目采用 **MIT 许可证**，版权所有 (c) 2026 LXTimer。完整条款见 [LICENSE](LICENSE)；许可证声明已包含在技能安装包和便携提示词中。
+[MIT](LICENSE)，Copyright (c) 2026 geo-lx。
