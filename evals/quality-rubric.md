@@ -5,7 +5,7 @@ Review the learner's request, supplied material and **all** visible messages, in
 ## Two different experiments
 
 - **Discovery** uses [30 queries](triggers.json), 15 positive and 15 negative. Tune on the balanced 20-query development split. Keep the balanced 10-query holdout for a fresh check. Avoid explicit invocation. Repeat trials in clean projects and record client, model and configuration. Analyze positive and negative queries separately.
-- **Teaching** uses [158 single-turn cases](evals.json), [15 conversations](conversations.json) and [10 edge cases](edge-cases.json). Review all turns as one case. Check pauses, revisions and what a resumed session actually received. Where possible, hide variant labels and shuffle outputs before review.
+- **Teaching** uses [161 single-turn cases](evals.json), [15 conversations](conversations.json) and [10 edge cases](edge-cases.json). Review all turns as one case. Check pauses, revisions and what a resumed session actually received. Where possible, hide variant labels and shuffle outputs before review.
 
 For a discovery trial the runner inserts a random inert comment below the heading in a temporary copy. It changes neither the description nor the query. `marker-read` means a successful command returned that copy's marker. `body-read-copy-uncertain` shows matching body text without the marker. `unobserved` means the trace cannot establish a read. Native loads may lack command output. A self-report, an answer in the expected style or a missing marker cannot establish activation or non-activation. Record inconclusive trials. Do not count them as true negatives.
 

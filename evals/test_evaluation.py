@@ -30,7 +30,7 @@ class EvaluationTests(unittest.TestCase):
                 patch.object(runner.subprocess, "run") as shell, redirect_stdout(output):
             runner.main()
         shell.assert_not_called()
-        self.assertIn("609 cases, 693 sequential model calls", output.getvalue())
+        self.assertIn("618 cases, 702 sequential model calls", output.getvalue())
         self.assertNotIn("trigger-03 none", output.getvalue())
 
     def test_full_comparison_offline_and_report_protection(self):
@@ -42,15 +42,15 @@ class EvaluationTests(unittest.TestCase):
                 patch.object(runner, "run_turn", return_value={"messages": ["reply"]}) as ask, \
                 redirect_stdout(StringIO()):
             runner.main()
-            self.assertEqual(ask.call_count, 693)
+            self.assertEqual(ask.call_count, 702)
             records = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
-            self.assertEqual(len(records), 609)
+            self.assertEqual(len(records), 618)
             for record in records:
                 row = self.cases[record["id"]]
                 self.assertEqual(len(record["turns"]), 1 + len(row.get("turns", [])))
             with patch.object(sys, "stderr", StringIO()), self.assertRaises(SystemExit):
                 runner.main()
-            self.assertEqual(ask.call_count, 693)
+            self.assertEqual(ask.call_count, 702)
 
     def test_missing_baseline_fails_before_paid_work(self):
         log = self.work / "never-created.jsonl"
@@ -150,7 +150,7 @@ class EvaluationTests(unittest.TestCase):
                 writer.writeheader()
                 writer.writerow(row)
             review.summarize(sheet, cases)
-        self.assertIn("1/183 reviewed", out.getvalue())
+        self.assertIn("1/186 reviewed", out.getvalue())
         self.assertIn("Critical failure or important case below 80: feedback-01", out.getvalue())
 
 

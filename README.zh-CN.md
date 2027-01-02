@@ -176,7 +176,7 @@ adaptive-tutor/
 ├── assets/                  # 6 个 Markdown 模板 + 1 个离线 HTML 课件
 ├── scripts/export_anki.py   # JSON 转 Anki TSV 导出脚本
 ├── examples/                # 12 段示例对话（文档用途，不打包）
-├── evals/                   # 213 个评测用例、夹具、运行器与测试
+├── evals/                   # 216 个评测用例、夹具、运行器与测试
 ├── tools/                   # build_release.py 与 validate.py
 ├── docs/                    # 横幅与课件截图
 ├── .github/workflows/       # CI 校验工作流
@@ -197,7 +197,7 @@ adaptive-tutor/
 | 单元测试 | `python -m unittest discover -s evals -p "test_*.py" -v` | 仅需 Python 3.10+ 标准库 |
 | Anki 导入 / 浏览器课件 | `python evals/check_anki_import.py` / `node evals/test_lesson.cjs` | `anki==26.11` / `playwright-core@1.65.2` + Chrome |
 
-213 场景评测集、可选的 Codex CLI 回放、评分流程、浏览器测试命令与元数据规则详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+216 场景评测集、可选的 Codex CLI 回放、评分流程、浏览器测试命令与元数据规则详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 贡献方式
 
